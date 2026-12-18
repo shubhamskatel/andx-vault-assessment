@@ -5,7 +5,7 @@ import {
 } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
 import { anvilChain, CHAIN_ID, domainFor, rpcUrl, vaultAbi, withdrawTypes } from './config';
-import { describeError, type WithdrawAuth } from './flow';
+import { describeError, isUnauthorized, type WithdrawAuth } from './flow';
 
 export interface WalletState { account: Address | null; chainId: number | null }
 
@@ -120,6 +120,19 @@ export function injectedWallet(provider: EIP1193Provider): WalletAdapter {
     if (!state.account) throw new Error('No wallet account connected');
     return state.account;
   };
+  // EIP-1193 4100 = "not authorized": the site lacks permission for this account or network (e.g. the
+  // network/account was switched inside the wallet after connecting). Ask for permission again and
+  // retry once with the account the wallet now reports.
+  const authorized = async <T>(fn: () => Promise<T>): Promise<T> => {
+    try {
+      return await fn();
+    } catch (e) {
+      if (!isUnauthorized(e)) throw e;
+      await provider.request({ method: 'eth_requestAccounts' });
+      await readState();
+      return fn();
+    }
+  };
   return {
     kind: 'injected',
     label: 'Browser wallet',
@@ -149,13 +162,13 @@ export function injectedWallet(provider: EIP1193Provider): WalletAdapter {
         });
       }
     },
-    signWithdraw: (vault, auth) =>
-      wallet.signTypedData({ account: account(), domain: domainFor(vault), types: withdrawTypes, primaryType: 'Withdraw', message: auth }),
+    signWithdraw: (vault, auth) => authorized(() =>
+      wallet.signTypedData({ account: account(), domain: domainFor(vault), types: withdrawTypes, primaryType: 'Withdraw', message: auth })),
     // `chain` makes viem assert the wallet is still on 31337 at send time (ChainMismatchError otherwise).
-    sendWithdraw: (vault, auth, signature, gas) =>
-      wallet.writeContract({ account: account(), chain: anvilChain, address: vault, abi: vaultAbi, functionName: 'withdraw', args: [auth, signature], gas }),
-    sendDeposit: (vault, value) =>
-      wallet.writeContract({ account: account(), chain: anvilChain, address: vault, abi: vaultAbi, functionName: 'deposit', value }),
+    sendWithdraw: (vault, auth, signature, gas) => authorized(() =>
+      wallet.writeContract({ account: account(), chain: anvilChain, address: vault, abi: vaultAbi, functionName: 'withdraw', args: [auth, signature], gas })),
+    sendDeposit: (vault, value) => authorized(() =>
+      wallet.writeContract({ account: account(), chain: anvilChain, address: vault, abi: vaultAbi, functionName: 'deposit', value })),
   };
 }
 

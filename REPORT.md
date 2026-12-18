@@ -122,7 +122,7 @@ Top three remaining risks:
 | 8 ETH of signatures against 3 ETH deposited | `:191` | Total paid out exactly 3 ETH; nonce 3 |
 | API bounds, cursor scope and tampering, stable pages, 429 | `api.test.ts` (8) | Pass |
 | Reconnect model: backoff vs fixed retries, duplicate loops | `reconnect.test.ts` (4) | Pass; 25× fewer requests with backoff |
-| Web: wrong chain, account change, rejected signature, revert, stale, hostile input, reconciliation | `web/src/*.test.ts*` (22) | Pass; guard mutation fails 2 |
+| Web: wrong chain, account change, rejected signature, revert, stale, hostile input, reconciliation | `web/src/*.test.ts*` (24) | Pass; guard mutation fails 2 |
 | Web live: Alice signs, Dave submits, replay | `make web-live` | Success, reconciled, replay `InvalidNonce` (`web-live.txt`) |
 
 ## 7. Performance

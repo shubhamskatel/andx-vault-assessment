@@ -137,12 +137,25 @@ export function isReconciled(
   return true;
 }
 
+type ErrLike = { code?: number; name?: string; shortMessage?: string; message?: string; cause?: unknown; data?: { errorName?: string } };
+const causes = (err: unknown): ErrLike[] => {
+  const out: ErrLike[] = [];
+  for (let c = err as ErrLike | undefined, i = 0; c && i < 6; c = c.cause as ErrLike | undefined, i++) out.push(c);
+  return out;
+};
+
+/** EIP-1193 4100: the wallet has not authorised this site for the account/network in use. */
+export const isUnauthorized = (err: unknown): boolean => causes(err).some((c) => c.code === 4100 || c.name === 'UnauthorizedProviderError');
+
 /** Human message for wallet / RPC errors. Never echoes raw HTML; React renders it as text. */
 export function describeError(err: unknown): string {
   const e = err as { code?: number; name?: string; shortMessage?: string; message?: string; cause?: unknown; data?: { errorName?: string } };
   const chain: typeof e[] = [];
   for (let c: typeof e | undefined = e, i = 0; c && i < 6; c = c.cause as typeof e | undefined, i++) chain.push(c);
   if (chain.some((c) => c.code === 4001 || c.name === 'UserRejectedRequestError')) return 'Request rejected in the wallet. Nothing was signed or sent.';
+  if (chain.some((c) => c.code === 4100 || c.name === 'UnauthorizedProviderError')) {
+    return 'The wallet has not authorised this site for the current account or network. In the wallet, connect this site to the account and to the Anvil (31337) network, or press Disconnect and connect again.';
+  }
   const named = chain.find((c) => c.data?.errorName)?.data?.errorName;
   if (named) return `The vault would reject this: ${named}`;
   const short = chain.find((c) => c.shortMessage)?.shortMessage;

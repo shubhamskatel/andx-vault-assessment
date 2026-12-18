@@ -1,7 +1,7 @@
 import { privateKeyToAccount } from 'viem/accounts';
 import { describe, expect, it } from 'vitest';
 import { DEMO_ACCOUNTS } from './config';
-import { ctxKeyOf, deadlineFrom, describeError, flowReducer, initialFlow, isReconciled, type FlowState, type Review } from './flow';
+import { ctxKeyOf, deadlineFrom, describeError, isUnauthorized, flowReducer, initialFlow, isReconciled, type FlowState, type Review } from './flow';
 import { formatWei, parseAmount, parseRecipient } from './validate';
 
 const A = '0x70997970C51812dc3A010C7d01b50e0d17dc79C8' as const;
@@ -89,6 +89,9 @@ describe('withdraw flow state machine', () => {
   it('describes wallet rejection and decoded vault errors', () => {
     expect(describeError({ code: 4001, message: 'User rejected' })).toMatch(/rejected in the wallet/);
     expect(describeError({ shortMessage: 'reverted', cause: { data: { errorName: 'InsufficientBalance' } } })).toMatch(/InsufficientBalance/);
+    const unauthorized = { shortMessage: 'The requested method and/or account has not been authorized by the user.', cause: { code: 4100 } };
+    expect(isUnauthorized(unauthorized)).toBe(true);
+    expect(describeError(unauthorized)).toMatch(/not authorised this site/);
   });
 });
 
