@@ -1,0 +1,49 @@
+{
+  "candidate": "",
+  "role": "Full-Stack Blockchain Developer",
+  "commit": "",
+  "startedAtISO8601": "",
+  "submittedAtISO8601": "",
+  "platform": "macOS host, Docker Desktop (linux/arm64 containers); local anvil chainId 31337",
+  "setupCommand": "make up",
+  "testCommand": "make test",
+  "implemented": [
+    "02 Contract: AndxVault with exact EIP-712 domain/type, per-owner nonce, inclusive deadline, malformed/high-s/zero-recovery rejection, CEI + reentrancy guard on deposit and withdraw, failed transfer reverts all, no admin powers",
+    "03 Projection: headers, events, balances, checkpoint and retry deletion committed in one SQL transaction; replay-safe events (UNIQUE + ON CONFLICT); bounded block batches; parent/hash continuity and log-hash checks; checkpoint never advances past an incomplete scan",
+    "03 Reorg depth 1-3 rollback to common ancestor with recompute; deeper divergence sets stale=deep_reorg and stops advancing",
+    "03 Single indexer writer via Postgres advisory lock plus FOR UPDATE/expected-hash guard",
+    "03 API: /health (503 before migrations, dataHealthy + reason), /v1/accounts/:address, /v1/accounts/:address/history with HMAC-signed snapshot cursor, 409 CURSOR_REORG, 400 validation, structured 429, bounded pool and statement timeout",
+    "05 Custom IndexedMinHeap used as the durable indexer retry queue; make dsa JSON-lines adapter; fixture passes; benchmark",
+    "05 Fundamentals answers in REPORT.md section 4",
+    "06 Required contract cases, Foundry stateful invariants (128 runs x 64 depth, 3 owners, success counts), three killed mutations",
+    "06 Off-chain cases: duplicate and out-of-order logs, inconsistent header/log rejected, branch change mid-scan, reorg depth 2/3/4, RPC 429/timeout retries, restart rebuilds retry queue, crash before COMMIT",
+    "06 Real anvil reorg via snapshot/revert with the same tx re-included in the replacement branch; 20-submitter same-signature race; competing signatures against one balance",
+    "07 Dockerized stack with pinned versions, health checks, migrations, loopback ports, state preserved across make down/up; separate perf volume"
+  ],
+  "partial": [
+    "04 Web: placeholder page only (health + deployment); no wallet flow yet",
+    "07 make load target exists but exits with 'not implemented'"
+  ],
+  "omitted": [
+    "04 Web wallet flow: connect, deposit, review and sign withdrawal, wrong-chain/account-change/receipt-failure handling, browser tests",
+    "07 Synthetic 10k accounts / 100k events perf seed and k6 baseline (100 VUs) and arrival-rate (100/s) runs; no capacity figures claimed",
+    "Signature revocation (cancelNonce) before deadline"
+  ],
+  "evidencePaths": [
+    "evidence/test/forge-build.txt",
+    "evidence/test/forge-test.json",
+    "evidence/test/forge-test.txt",
+    "evidence/test/invariant-counts.txt",
+    "evidence/test/mutation.txt",
+    "evidence/test/backend-vitest.json",
+    "evidence/test/chain-integration.json",
+    "evidence/test/dsa-fixture.txt",
+    "evidence/test/dsa-mutation.txt",
+    "evidence/dsa/bench.json"
+  ],
+  "loadMeasuredMaxVUs": null,
+  "loadMeasuredRPS": null,
+  "deviceOrMachine": "Apple M4, 16 GB RAM, macOS; Docker Desktop VM (10 vCPU, ~7.8 GB)",
+  "aiUsageFile": "AI_USAGE.md",
+  "recordingPathOrURL": ""
+}
