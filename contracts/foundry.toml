@@ -13,7 +13,10 @@ remappings = [
   "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
 ]
 # Deploy script writes deployments.json; tests write nothing to disk.
-fs_permissions = [{ access = "read-write", path = "./deployments" }]
+fs_permissions = [
+  { access = "read-write", path = "./deployments" },
+  { access = "read-write", path = "./test-results" },
+]
 
 [fuzz]
 runs = 256

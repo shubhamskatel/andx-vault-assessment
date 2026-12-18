@@ -1,0 +1,115 @@
+No files changed, compilation skipped
+
+Ran 34 tests for test/AndxVault.t.sol:AndxVaultTest
+[PASS] testFuzz_depositWithdraw_exact(uint96,uint96,address) (runs: 256, μ: 111100, ~: 83934)
+[PASS] test_callbackRecipient_bubblingRevert_revertsEverything() (gas: 1007541)
+[PASS] test_callbackRecipient_reentryBlocked_accountingExact() (gas: 1027351)
+[PASS] test_concurrentNonceReuse_onlyOneSucceeds() (gas: 152747)
+[PASS] test_deadline_equalToTimestamp_succeeds() (gas: 107336)
+[PASS] test_deadline_oneSecondExpired_reverts() (gas: 80267)
+[PASS] test_deposit_creditsExactlyAndEmits() (gas: 71381)
+[PASS] test_deposit_zeroReverts() (gas: 11233)
+[PASS] test_digest_matchesIndependentEip712() (gas: 15750)
+[PASS] test_forcedEth_backingExceedsLiability() (gas: 103428)
+[PASS] test_plainEthTransferReverts() (gas: 19769)
+[PASS] test_precisionAbove2pow53() (gas: 154104)
+[PASS] test_reject_badV_and_zeroRecovery() (gas: 106410)
+[PASS] test_reject_changedAmount() (gas: 81743)
+[PASS] test_reject_changedDeadline() (gas: 81729)
+[PASS] test_reject_changedOwner() (gas: 118359)
+[PASS] test_reject_changedRecipient() (gas: 83805)
+[PASS] test_reject_futureNonce() (gas: 76893)
+[PASS] test_reject_highS() (gas: 115782)
+[PASS] test_reject_overdraft() (gas: 80624)
+[PASS] test_reject_overdraft_evenWhenVaultHoldsOthersFunds() (gas: 111805)
+[PASS] test_reject_replay() (gas: 160647)
+[PASS] test_reject_signatureFromOtherChainAfterFork() (gas: 82294)
+[PASS] test_reject_wrongChain() (gas: 81602)
+[PASS] test_reject_wrongContract() (gas: 859457)
+[PASS] test_reject_wrongDomainName() (gas: 81556)
+[PASS] test_reject_wrongDomainVersion() (gas: 81603)
+[PASS] test_reject_wrongLengths() (gas: 92306)
+[PASS] test_reject_wrongSigner() (gas: 84964)
+[PASS] test_reject_zeroAmount() (gas: 76091)
+[PASS] test_reject_zeroOwnerOrRecipient() (gas: 81833)
+[PASS] test_revertingRecipient_revertsEverything() (gas: 132199)
+[PASS] test_twoOwnersIsolated() (gas: 172193)
+[PASS] test_withdraw_anySubmitter_paysRecipient_incrementsNonce() (gas: 148971)
+Suite result: ok. 34 passed; 0 failed; 0 skipped; finished in 692.90ms (37.04ms CPU time)
+
+Ran 4 tests for test/invariant/AndxVault.invariant.t.sol:AndxVaultInvariantTest
+[PASS] invariant_atMostOncePerNonce_noUnauthorisedSuccess() (runs: 128, calls: 8192, reverts: 0)
+
+╭--------------+-----------------+-------+---------+----------╮
+| Contract     | Selector        | Calls | Reverts | Discards |
++=============================================================+
+| VaultHandler | deposit         | 1364  | 0       | 0        |
+|--------------+-----------------+-------+---------+----------|
+| VaultHandler | forceEth        | 1382  | 0       | 0        |
+|--------------+-----------------+-------+---------+----------|
+| VaultHandler | replayLast      | 1369  | 0       | 0        |
+|--------------+-----------------+-------+---------+----------|
+| VaultHandler | warp            | 1322  | 0       | 0        |
+|--------------+-----------------+-------+---------+----------|
+| VaultHandler | withdrawInvalid | 1394  | 0       | 0        |
+|--------------+-----------------+-------+---------+----------|
+| VaultHandler | withdrawValid   | 1361  | 0       | 0        |
+╰--------------+-----------------+-------+---------+----------╯
+
+[PASS] invariant_backingCoversLiability() (runs: 128, calls: 8192, reverts: 0)
+
+╭--------------+-----------------+-------+---------+----------╮
+| Contract     | Selector        | Calls | Reverts | Discards |
++=============================================================+
+| VaultHandler | deposit         | 1364  | 0       | 0        |
+|--------------+-----------------+-------+---------+----------|
+| VaultHandler | forceEth        | 1382  | 0       | 0        |
+|--------------+-----------------+-------+---------+----------|
+| VaultHandler | replayLast      | 1369  | 0       | 0        |
+|--------------+-----------------+-------+---------+----------|
+| VaultHandler | warp            | 1322  | 0       | 0        |
+|--------------+-----------------+-------+---------+----------|
+| VaultHandler | withdrawInvalid | 1394  | 0       | 0        |
+|--------------+-----------------+-------+---------+----------|
+| VaultHandler | withdrawValid   | 1361  | 0       | 0        |
+╰--------------+-----------------+-------+---------+----------╯
+
+[PASS] invariant_exactBalancesAndNonces() (runs: 128, calls: 8192, reverts: 0)
+
+╭--------------+-----------------+-------+---------+----------╮
+| Contract     | Selector        | Calls | Reverts | Discards |
++=============================================================+
+| VaultHandler | deposit         | 1364  | 0       | 0        |
+|--------------+-----------------+-------+---------+----------|
+| VaultHandler | forceEth        | 1382  | 0       | 0        |
+|--------------+-----------------+-------+---------+----------|
+| VaultHandler | replayLast      | 1369  | 0       | 0        |
+|--------------+-----------------+-------+---------+----------|
+| VaultHandler | warp            | 1322  | 0       | 0        |
+|--------------+-----------------+-------+---------+----------|
+| VaultHandler | withdrawInvalid | 1394  | 0       | 0        |
+|--------------+-----------------+-------+---------+----------|
+| VaultHandler | withdrawValid   | 1361  | 0       | 0        |
+╰--------------+-----------------+-------+---------+----------╯
+
+[PASS] invariant_liabilityIsSumOfBalances() (runs: 128, calls: 8192, reverts: 0)
+
+╭--------------+-----------------+-------+---------+----------╮
+| Contract     | Selector        | Calls | Reverts | Discards |
++=============================================================+
+| VaultHandler | deposit         | 1364  | 0       | 0        |
+|--------------+-----------------+-------+---------+----------|
+| VaultHandler | forceEth        | 1382  | 0       | 0        |
+|--------------+-----------------+-------+---------+----------|
+| VaultHandler | replayLast      | 1369  | 0       | 0        |
+|--------------+-----------------+-------+---------+----------|
+| VaultHandler | warp            | 1322  | 0       | 0        |
+|--------------+-----------------+-------+---------+----------|
+| VaultHandler | withdrawInvalid | 1394  | 0       | 0        |
+|--------------+-----------------+-------+---------+----------|
+| VaultHandler | withdrawValid   | 1361  | 0       | 0        |
+╰--------------+-----------------+-------+---------+----------╯
+
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 1.17s (3.24s CPU time)
+
+Ran 2 test suites in 1.17s (1.86s CPU time): 38 tests passed, 0 failed, 0 skipped (38 total tests)
