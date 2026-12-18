@@ -1,0 +1,72 @@
+{
+  "kind": "MEASURED (local anvil)",
+  "reorg": {
+    "forkPoint": "2",
+    "branchA": {
+      "checkpoint": {
+        "block": "4",
+        "hash": "0x5892de7bcc3f2d1467e7f01e40bb74cf588cf776355b94cbfc90d3614a05b525",
+        "stale": false,
+        "reason": null
+      },
+      "withdrawalBlockHash": "0x45e9096454ec9584abd7d35557a0b4dfbc73fee64a0ea0a24505aa14599f92d9"
+    },
+    "branchB": {
+      "checkpoint": {
+        "block": "4",
+        "hash": "0x794021493c93df21496fff3a62448bf3f2bd14c45a404521b5b1ca08f6540968",
+        "stale": false,
+        "reason": null
+      },
+      "withdrawalBlockHash": "0x794021493c93df21496fff3a62448bf3f2bd14c45a404521b5b1ca08f6540968"
+    },
+    "sameWithdrawalTxHash": "0x9e94342fbaab014e8db6a509d8113464804128743cdbd1443a431e2306d23a27",
+    "rollback": {
+      "kind": "rolled_back",
+      "ancestor": "2",
+      "depth": 2
+    },
+    "projectionAfter": {
+      "alice": "8000000000000000000",
+      "bob": "0",
+      "liability": "8000000000000000000"
+    },
+    "onChainAfter": {
+      "alice": "8000000000000000000",
+      "bob": "0"
+    },
+    "oldCursor": {
+      "code": "CURSOR_REORG",
+      "message": "the snapshot this cursor belongs to is no longer canonical; restart pagination"
+    }
+  },
+  "sameSignatureRace": {
+    "submitters": 20,
+    "block": "3",
+    "successes": 1,
+    "reverted": 19,
+    "winner": "0xbcd4042de499d14e55001ccbb24a551f3b954096",
+    "withdrawnEvents": 1,
+    "vaultDeltaWei": "2000000000000000000",
+    "recipientDeltaWei": "2000000000000000000",
+    "projection": {
+      "alice": "3000000000000000000",
+      "nonce": "1",
+      "events": 2
+    }
+  },
+  "competingSignatures": {
+    "authorisations": 8,
+    "authorisedWei": "8000000000000000000",
+    "depositedWei": "3000000000000000000",
+    "sameBlockSuccesses": 2,
+    "sameBlockPaidWei": "2000000000000000000",
+    "finalPaidWei": "3000000000000000000",
+    "finalNonce": "3",
+    "projection": {
+      "balance": "0",
+      "nonce": "3",
+      "liability": "0"
+    }
+  }
+}

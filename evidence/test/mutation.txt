@@ -9,11 +9,11 @@
 [FAIL: next call did not revert as expected] test_concurrentNonceReuse_onlyOneSucceeds() (gas: 171117)
 [FAIL: next call did not revert as expected] test_reject_replay() (gas: 137837)
 [FAIL: assertion failed: 0 != 1] test_withdraw_anySubmitter_paysRecipient_incrementsNonce() (gas: 128727)
-Suite result: FAILED. 30 passed; 4 failed; 0 skipped; finished in 726.84ms (35.92ms CPU time)
+Suite result: FAILED. 30 passed; 4 failed; 0 skipped; finished in 1.43s (38.34ms CPU time)
 [FAIL: nonce used twice: 2 > 1]
 [FAIL: nonce != model: 0 != 1]
-Suite result: FAILED. 2 passed; 2 failed; 0 skipped; finished in 1.52s (3.59s CPU time)
-Ran 2 test suites in 1.52s (2.25s CPU time): 32 tests passed, 6 failed, 0 skipped (38 total tests)
+Suite result: FAILED. 2 passed; 2 failed; 0 skipped; finished in 1.53s (4.26s CPU time)
+Ran 2 test suites in 1.53s (2.96s CPU time): 32 tests passed, 6 failed, 0 skipped (38 total tests)
 [FAIL: callback saw incremented nonce: 0 != 1] test_callbackRecipient_reentryBlocked_accountingExact() (gas: 977967)
 [FAIL: next call did not revert as expected] test_concurrentNonceReuse_onlyOneSucceeds() (gas: 171117)
 [FAIL: next call did not revert as expected] test_reject_replay() (gas: 137837)
@@ -30,10 +30,10 @@ RESULT missing-nonce-increment: killed (tests failed as expected)
 >         if (block.timestamp >= auth.deadline) revert Expired(auth.deadline, block.timestamp);
 --- forge test on mutant (expected: FAIL)
 [FAIL: Expired(1700000000 [1.7e9], 1700000000 [1.7e9])] test_deadline_equalToTimestamp_succeeds() (gas: 75504)
-Suite result: FAILED. 33 passed; 1 failed; 0 skipped; finished in 850.78ms (40.20ms CPU time)
+Suite result: FAILED. 33 passed; 1 failed; 0 skipped; finished in 731.42ms (739.83ms CPU time)
 [FAIL: a valid withdrawal failed: 1 != 2]
-Suite result: FAILED. 3 passed; 1 failed; 0 skipped; finished in 1.17s (3.28s CPU time)
-Ran 2 test suites in 1.17s (2.02s CPU time): 36 tests passed, 2 failed, 0 skipped (38 total tests)
+Suite result: FAILED. 3 passed; 1 failed; 0 skipped; finished in 840.45ms (2.74s CPU time)
+Ran 2 test suites in 840.86ms (1.57s CPU time): 36 tests passed, 2 failed, 0 skipped (38 total tests)
 [FAIL: Expired(1700000000 [1.7e9], 1700000000 [1.7e9])] test_deadline_equalToTimestamp_succeeds() (gas: 75504)
 [FAIL: a valid withdrawal failed: 1 != 2]
 RESULT exclusive-deadline: killed (tests failed as expected)
@@ -47,12 +47,12 @@ RESULT exclusive-deadline: killed (tests failed as expected)
 --- forge test on mutant (expected: FAIL)
 [FAIL: next call did not revert as expected] test_callbackRecipient_bubblingRevert_revertsEverything() (gas: 1077906)
 [FAIL: assertion failed: 2 != 1] test_callbackRecipient_reentryBlocked_accountingExact() (gas: 1078967)
-Suite result: FAILED. 32 passed; 2 failed; 0 skipped; finished in 33.31ms (43.65ms CPU time)
+Suite result: FAILED. 32 passed; 2 failed; 0 skipped; finished in 1.34s (1.35s CPU time)
 [FAIL: re-entrant withdrawal succeeded: 1 != 0]
 [FAIL: balance != model: 118641 != 118642]
 [FAIL: liability != model: 1008677711506605934183271 != 1008677711506605934183272]
-Suite result: FAILED. 1 passed; 3 failed; 0 skipped; finished in 1.35s (4.50s CPU time)
-Ran 2 test suites in 1.35s (1.39s CPU time): 33 tests passed, 5 failed, 0 skipped (38 total tests)
+Suite result: FAILED. 1 passed; 3 failed; 0 skipped; finished in 2.53s (5.65s CPU time)
+Ran 2 test suites in 2.53s (3.86s CPU time): 33 tests passed, 5 failed, 0 skipped (38 total tests)
 [FAIL: next call did not revert as expected] test_callbackRecipient_bubblingRevert_revertsEverything() (gas: 1077906)
 [FAIL: assertion failed: 2 != 1] test_callbackRecipient_reentryBlocked_accountingExact() (gas: 1078967)
 [FAIL: re-entrant withdrawal succeeded: 1 != 0]
@@ -61,4 +61,4 @@ Ran 2 test suites in 1.35s (1.39s CPU time): 33 tests passed, 5 failed, 0 skippe
 RESULT no-reentrancy-guard-on-withdraw: killed (tests failed as expected)
 
 --- original restored; forge test on original (expected: PASS)
-Ran 2 test suites in 1.18s (1.20s CPU time): 38 tests passed, 0 failed, 0 skipped (38 total tests)
+Ran 2 test suites in 847.57ms (1.57s CPU time): 38 tests passed, 0 failed, 0 skipped (38 total tests)
