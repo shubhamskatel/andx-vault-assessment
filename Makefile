@@ -5,7 +5,7 @@ COMPOSE ?= docker compose
 PROFILE ?= baseline
 TARGET  ?= http://api-perf:8080
 
-.PHONY: up seed test dsa bench load down reset logs ps reconnect
+.PHONY: up seed test dsa bench load down reset logs ps reconnect web-live
 
 ## Build and start the stack, wait until every service is healthy. Idempotent, non-destructive.
 up:
@@ -38,6 +38,12 @@ load:
 ## -> evidence/load/reconnect-sim.json
 reconnect:
 	$(COMPOSE) --profile tools run --rm --build -T tools node backend/dist/bin/reconnect-sim.js evidence/load/reconnect-sim.json
+
+## Live browser-flow check against the running stack (needs `make up seed`): the page's real demo
+## wallet + chain + API code; Alice signs, Dave submits, projection reconciles, replay reverts.
+## Adds a 0.001 ETH withdrawal to the local chain. Output -> evidence/test/web-live.txt
+web-live:
+	$(COMPOSE) --profile tools run --rm --build -T tools bash -c "cd web && NO_COLOR=1 LIVE_BASE=http://web npx vitest run src/live.test.ts --reporter=verbose" | tee evidence/test/web-live.txt
 
 ## Stop services, keep all data volumes (chain state, database, perf database).
 down:

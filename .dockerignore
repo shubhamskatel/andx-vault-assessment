@@ -2,7 +2,6 @@
 **/dist
 .git
 .env
-web
 evidence
 deployments
 load

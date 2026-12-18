@@ -31,6 +31,7 @@ make test    # every automated suite, inside Docker; exit code is nonzero on fai
 | `make dsa` | JSON-lines scheduler adapter. Use `make -s dsa < docs/fixtures/…` with one op per stdin line; you get one result per stdout line. |
 | `make bench` | DSA benchmark; writes `evidence/dsa/bench.json`. |
 | `make load PROFILE=…` | k6 against the **synthetic** perf API, seeded with 10k accounts and 100k events (separate database). The default profile `baseline` runs 100 VUs. Other profiles: `arrival` (100/s), `arrival-capacity` (2,000/s; `RATE=` to override), and `full`. `full` is the 10,000-VU ramp and is never the default; `FULL_UP_TO=1000` stops it after the 1,000-VU hold. Writes everything to `evidence/load/` and exits nonzero if a threshold fails. Takes 1.5–8 min. |
+| `make web-live` | Live check of the page's wallet/chain code against the running stack (see Web page). |
 | `make reconnect` | Reconnect-burst model: fixed retries vs backoff with jitter vs duplicate retry loops. Writes `evidence/load/reconnect-sim.json`. |
 | `make down` | Stops everything and **keeps** the chain state and both databases. |
 | `make reset` | **Destroys only this project's data:** the `andx_anvil-data`, `andx_pgdata` and `andx_pgperf` volumes and `deployments/deployments.json`. Then runs `make up`. Run `make seed` afterwards to redeploy. |
@@ -101,6 +102,35 @@ Expected results: Alice has `9000000000000000000` with nonce 1. Bob has `5009007
 | `PROJECTION INVARIANT VIOLATED; halting` | The projection disagreed with an event; the indexer halts |
 | `another indexer owns the checkpoint; exiting` | A second writer was refused (Postgres advisory lock) |
 
+## Web page: http://127.0.0.1:15173
+
+Run `make up` and `make seed` first. One screen covers connect, balances, deposit, then review → sign → submit a withdrawal.
+
+**Wallets:**
+- **Demo wallet (easiest):** buttons for anvil accounts #1–#4. These are **TEST-ONLY** keys from anvil's public default mnemonic, and they sign in the page.
+- **MetaMask (or any injected wallet):** add a network with RPC `http://127.0.0.1:8545` and chain ID `31337`, then import a test-only anvil key. The page also offers a "Switch network" button.
+
+**Withdrawal steps:**
+1. Enter a recipient and an amount, then press **Review**. The page shows owner, recipient, amount (ETH and wei), chain, vault, nonce, expiry (10 min) and an upper-bound fee, all before you sign.
+2. **Sign.** The page then runs a real gas estimate using the signature. If the vault would reject it (for example `Expired` or `InsufficientBalance`), submission is blocked.
+3. **Submit.** The page reports the stages: pending (a hash is not success) → included (receipt) → **indexed**.
+
+**Confirmation policy:** a receipt means only "included". The page shows the new balance only once the API's indexer has committed that block, and for a withdrawal, the owner's nonce has moved past the signed one. It never claims finality, because the indexer repairs reorgs up to 3 blocks deep.
+
+**Handled cases:**
+- Rejected signature
+- Wrong network
+- Insufficient wallet or vault balance
+- Stale indexer: withdrawals are paused
+- Reverted receipt, with the decoded reason
+- Wallet account or network change: discards any open review, signature or pending view, and ignores late results from the old account
+
+In demo mode, "replay the same signature" resubmits a used authorization to show the revert on screen.
+
+**Tests:**
+- `web/src/*.test.ts(x)` runs in `make test`. It drives the real page with fake wallet, chain and API services.
+- `make web-live` runs the page's real wallet and chain code against the running stack: Alice signs, Dave submits, the indexer reconciles, and a replay reverts. It adds a 0.001 ETH withdrawal to the local chain each run.
+
 ## Pinned versions
 
 | Component | Version |
@@ -129,7 +159,7 @@ npm versions are exact, with `package-lock.json` files. The node and nginx base 
 
 These items are also listed in `submission.json`:
 
-- **Web flow (spec §04):** only a placeholder page that shows health and the deployment. There is no wallet connect, deposit, sign or submit flow yet.
+- **Web, MetaMask path:** the injected-wallet code is covered by component tests with a fake EIP-1193 wallet, and the demo-wallet path by a live test. Driving a real MetaMask by hand is not part of the automated evidence.
 - **Load testing (spec §07):** the 10,000-VU stage is configured but was not run. On this machine k6 itself would need about 5 GiB. Results up to 1,000 VUs and 5,000 requests/s are in `evidence/load/README.md`.
 - **Revoking a signed withdrawal** before its deadline is only possible by spending its nonce. There is no `cancelNonce` function.
 

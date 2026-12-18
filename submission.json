@@ -19,14 +19,14 @@
     "06 Off-chain cases: duplicate and out-of-order logs, inconsistent header/log rejected, branch change mid-scan, reorg depth 2/3/4, RPC 429/timeout retries, restart rebuilds retry queue, crash before COMMIT",
     "06 Real anvil reorg via snapshot/revert with the same tx re-included in the replacement branch; 20-submitter same-signature race; competing signatures against one balance",
     "07 Dockerized stack with pinned versions, health checks, migrations, loopback ports, state preserved across make down/up; separate perf volume",
-    "07 Load: deterministic SYNTHETIC perf seed (10,000 accounts, 100,000 events) in a separate DB/volume; k6 closed model 100 VUs (MEASURED p95 4.5 ms, 0 errors) and 1,000 VUs (MEASURED p95 2.8 ms); open model 100/s and 2,000/s (MEASURED, 0 dropped) plus 5,000/s probe locating the bottleneck (single API process CPU); query plans; docker stats; reconnect-burst model (1,000 and 100 clients)"
+    "07 Load: deterministic SYNTHETIC perf seed (10,000 accounts, 100,000 events) in a separate DB/volume; k6 closed model 100 VUs (MEASURED p95 4.5 ms, 0 errors) and 1,000 VUs (MEASURED p95 2.8 ms); open model 100/s and 2,000/s (MEASURED, 0 dropped) plus 5,000/s probe locating the bottleneck (single API process CPU); query plans; docker stats; reconnect-burst model (1,000 and 100 clients)",
+    "04 Web (React + viem): connect injected wallet or TEST-ONLY demo wallet, chain/account/wallet + indexed vault balance, deposit, review (recipient/amount/chain/vault/nonce/expiry/fee) before signing, signature-based gas preflight, submit through wallet, pending -> included -> indexed reconciliation, wrong chain switch, rejected signature, insufficient balance, stale pause, reverted receipt with decoded reason, account/chain change invalidation; 22 component/logic tests + live test (sign as Alice, submit as Dave, replay reverts)"
   ],
   "partial": [
-    "04 Web: placeholder page only (health + deployment); no wallet flow yet",
-    "07 Load: 10,000-VU stage configured and runnable (PROFILE=full) but NOT RUN on this machine (k6 would need ~5 GiB); estimate in evidence/load/README.md"
+    "07 Load: 10,000-VU stage configured and runnable (PROFILE=full) but NOT RUN on this machine (k6 would need ~5 GiB); estimate in evidence/load/README.md",
+    "04 Web: MetaMask path tested with a fake EIP-1193 wallet, not by an automated real-MetaMask run"
   ],
   "omitted": [
-    "04 Web wallet flow: connect, deposit, review and sign withdrawal, wrong-chain/account-change/receipt-failure handling, browser tests",
     "Signature revocation (cancelNonce) before deadline"
   ],
   "evidencePaths": [
@@ -47,7 +47,9 @@
     "evidence/load/arrival-capacity-summary.json",
     "evidence/load/probe-5000-summary.json",
     "evidence/load/explain.txt",
-    "evidence/load/reconnect-sim.json"
+    "evidence/load/reconnect-sim.json",
+    "evidence/test/web-vitest.json",
+    "evidence/test/web-live.txt"
   ],
   "loadMeasuredMaxVUs": 1000,
   "loadMeasuredRPS": 2000,

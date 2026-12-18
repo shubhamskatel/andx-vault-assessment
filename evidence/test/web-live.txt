@@ -1,0 +1,12 @@
+ RUN  v5.1.2 /repo/web
+
+stdout | src/live.test.ts > live: sign as one account, submit from another > withdraws, reconciles with the API, and rejects a replay
+{"withdrawTx":"0xc2925afd30f33268a1ef4d8f137eebda226567b8a4dac4ce1dd96bfcbaa7864e","block":"13","gas":"60282","replayTx":"0xdae70ef42b754614d078faf38d7cb7c6435d2293e224e85d53b3c6eac39cc6e9","replayStatus":"reverted"}
+
+ ✓ src/live.test.ts > live: sign as one account, submit from another > withdraws, reconciles with the API, and rejects a replay 1084ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  18:03:26
+   Duration  1.42s (tests 79%, environment 13%, import 6%, transform 3%)
+

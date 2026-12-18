@@ -16,6 +16,7 @@ AI drafted most of the code, scripts and docs, guided by a phased plan that I re
 | Indexed min-heap, `make dsa` adapter, benchmark | `backend/src/scheduler/`, `backend/src/bin/` |
 | Indexer, retry scheduler, API, cursor, migrations | `backend/src/`, `backend/migrations/` |
 | Off-chain tests (fake chain, real-anvil reorg and race tests) | `backend/test/` |
+| Web page and its tests | `web/src/` |
 | These documents | README, REPORT, AI_USAGE, submission.json |
 
 I decided scope and order, reviewed each phase before it was committed, and ran the commands.
@@ -41,6 +42,11 @@ I decided scope and order, reviewed each phase before it was committed, and ran 
 2. **Corrected: a "passing" real-chain reorg test was reading cached data.**
    - The anvil test helper used viem's default client, which caches `getBlockNumber` for about 4 s. After `evm_revert` the test read a stale height, so the fork point it computed was wrong.
    - Fix: `cacheTime: 0` in `backend/test/helpers/anvil.ts`. The production indexer source already disabled caching and client-side retries (`backend/src/chain/viemSource.ts`), because our own scheduler must own retries. The test now asserts the rollback depth and ancestor from the indexer's own result.
+
+Two more were caught during the web work:
+
+- **A signature that was already expired:** the first page set the withdrawal deadline from the latest block's timestamp. Anvil mines only when a transaction arrives, so after an idle period that block is hours old, and every signature was already expired when the next block was mined. The component tests used fakes and missed it; the live test (`web/src/live.test.ts`) failed with `Expired`. The fix is `deadlineFrom()`, which takes the later of the block time and the wall clock, with a unit test.
+- **A test gap:** removing the reducer's guard against results from the previous account/chain did not fail any test at first. The new tests cover a wallet that returns a transaction hash after the account changed, and that mutant now fails 2 tests.
 
 Two smaller suggestions were also rejected after review:
 

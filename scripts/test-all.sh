@@ -29,6 +29,9 @@ section "backend: typecheck"
 section "backend: vitest"
 (cd backend && npx vitest run)
 
+section "web: typecheck + vitest (jsdom; fake wallet/chain/API)"
+(cd web && npx tsc --noEmit -p . && npx vitest run --reporter=default --reporter=json --outputFile.json=../evidence/test/web-vitest.json)
+
 section "dsa: fixture through the real JSON-lines adapter (stdin -> stdout)"
 node -e 'for (const c of require("./docs/fixtures/scheduler.json")) console.log(JSON.stringify(c.input))' \
   | node backend/dist/bin/dsa.js 2>/dev/null > /tmp/dsa-actual.jsonl

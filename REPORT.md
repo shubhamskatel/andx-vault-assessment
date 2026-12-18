@@ -12,7 +12,7 @@ All keys and secrets here are local test-only dummies. References are `path:line
 | 05 Indexed heap as the durable retry queue; `make dsa` | Implemented | `backend/src/scheduler/` |
 | 06 Contract, invariant, mutation and off-chain failure tests | Implemented | `contracts/test/`, `backend/test/` |
 | 07 Synthetic seed, k6 runs, reconnect model | Implemented; the 10,000-VU stage is configured, not run | `load/`, `evidence/load/` |
-| 04 Web flow | **Not implemented** (placeholder page) | `web/` |
+| 04 Web flow (React + viem; injected or TEST-ONLY demo wallet) | Implemented; MetaMask path tested with a fake wallet | `web/src/` |
 
 ## 2. Architecture, state and invariants
 
@@ -35,8 +35,8 @@ idle ──head>checkpoint──▶ fetch headers ──parent≠checkpoint─�
                               └─delta does not fit projection─▶ stale=projection_mismatch (halt)
 ```
 
-- **Durable data:** the chain (anvil `--state` volume); `blocks`, `events` and `indexer_state` (the checkpoint and its hash); `retry_jobs`.
-- **Derived data:** `accounts` (a fold over the canonical `events`, recomputed for affected owners on rollback, `Indexer.ts:340`) and the in-memory heap (rebuilt from `retry_jobs` at start).
+- **Durable data:** the chain (anvil volume); `blocks`, `events`, `indexer_state` (checkpoint), `retry_jobs`.
+- **Derived data:** `accounts` (a fold over `events`, recomputed on rollback, `Indexer.ts:340`) and the heap (rebuilt from `retry_jobs`).
 
 Invariants:
 
@@ -112,16 +112,18 @@ Top three remaining risks:
 
 | Case | Test | Observed |
 |---|---|---|
-| Every required contract case (signer, domain, field changes, signature malleability, replay, deadline boundary, zero, overdraft, hostile recipients, owner isolation, value above 2^53) | `AndxVault.t.sol` (34) | 38/38 forge tests pass (`forge-test.json`) |
+| Every required contract case | `AndxVault.t.sol` (34) | 38/38 forge tests pass |
 | Stateful model with 3 owners, 128 runs × depth 64 | `invariant/` | 516 runs; 5532 deposits ok; valid withdrawals 3914/3914; 5612 invalid and 4007 replays rejected; 699 re-entries blocked (`invariant-counts.txt`) |
 | Contract mutations: missing nonce increment, exclusive deadline, no reentrancy guard | `scripts/mutation.sh` | All 3 killed; original restored and passing (`mutation.txt`) |
 | Heap: fixture, edge cases, 12k-op model checks | `scheduler.test.ts` (38), `make dsa` | Fixture matches (`dsa-fixture.txt`); the `pos` mutation is killed |
-| Duplicate and out-of-order logs; hash mismatch; branch changes mid-scan; reorg depths 2, 3, 4; RPC 429/timeout; restart; crash before COMMIT | `indexer.test.ts` (10) | Pass (`backend-vitest.json`) |
+| Duplicate/out-of-order logs, hash mismatch, mid-scan branch change, reorg depth 2–4, RPC 429/timeout, restart, crash before COMMIT | `indexer.test.ts` (10) | Pass |
 | Real anvil reorg: snapshot/revert, then the same raw transaction in the replacement branch | `chain.integration.test.ts:56` | Rollback depth 2; tx applied once; projection = chain; old cursor 409 (`chain-integration.json`) |
 | 20 submitters send one signature | `:134` | 1 success, 19 reverts, 1 event, delta exactly 2 ETH |
 | 8 ETH of signatures against 3 ETH deposited | `:191` | Total paid out exactly 3 ETH; nonce 3 |
 | API bounds, cursor scope and tampering, stable pages, 429 | `api.test.ts` (8) | Pass |
 | Reconnect model: backoff vs fixed retries, duplicate loops | `reconnect.test.ts` (4) | Pass; 25× fewer requests with backoff |
+| Web: wrong chain, account change, rejected signature, revert, stale, hostile input, reconciliation | `web/src/*.test.ts*` (22) | Pass; guard mutation fails 2 |
+| Web live: Alice signs, Dave submits, replay | `make web-live` | Success, reconciled, replay `InvalidNonce` (`web-live.txt`) |
 
 ## 7. Performance
 
@@ -129,12 +131,12 @@ The dataset is **SYNTHETIC** (10k accounts, 100k events, separate database, same
 
 | Run | Status | Result |
 |---|---|---|
-| 100 VUs, 60 s steady (closed, 4–6 s think time) | MEASURED | 19.95 requests/s, p95 4.5 ms, p99 6.3 ms, 0 errors, 100% correct |
+| 100 VUs, 60 s steady | MEASURED | 19.95/s, p95 4.5 ms, p99 6.3 ms, 0 errors, 100% correct |
 | 1,000 VUs, 60 s steady | MEASURED | 199.8 requests/s, p95 2.8 ms, 0 errors |
 | 10,000 VUs | NOT RUN | k6 would need ~5 GiB; ESTIMATED ≈2,000 requests/s |
 | 100/s open model, 60 s | MEASURED | 6,001 requests, 0 dropped, p95 3.2 ms |
 | 2,000/s open model | MEASURED | 120,001 requests, 0 dropped, p95 0.9 ms |
-| 5,000/s probe | MEASURED | 413 dropped (0.14%), p99 14 ms; **the API process at 85–91% of one core** |
+| 5,000/s probe | MEASURED | 413 dropped (0.14%), p99 14 ms; **API process at ~90% of one core** |
 | History query plan | MEASURED | Index scan on `events_owner_history`, 0.1 ms, no sort |
 | Reconnect burst, 1,000 clients | MODEL | Fixed retry: 176,731 requests (peak 10,000/s); backoff: 6,969 (peak 524/s) |
 
@@ -155,4 +157,4 @@ The dataset is **SYNTHETIC** (10k accounts, 100k events, separate database, same
 
 ## 8. Most important remaining limitation
 
-The browser flow is not implemented, so wallet-side handling is untested end to end. Next: a nonce-revoke function, then a 10,000-VU run from a separate generator.
+Signatures cannot be revoked before their deadline (no nonce-revoke function); the UI limits the exposure to 10 minutes. Next: that function, then a 10,000-VU run from a separate generator.

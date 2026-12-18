@@ -5,20 +5,20 @@
     "branchA": {
       "checkpoint": {
         "block": "4",
-        "hash": "0x8c55362283dcd1a3867b2ea9b51446c36653409b49f6c3c5e0da9752c1dac794",
+        "hash": "0xf9cf161cf51b1eea64e1c154641eb3afd5cfa5b6ddc99797eb7b01e9d439bc64",
         "stale": false,
         "reason": null
       },
-      "withdrawalBlockHash": "0x7fa778188c8e7cc793c2984cab1eb5aafd2e940fdcca474ad373f0a80a663482"
+      "withdrawalBlockHash": "0xa1c29a0d3e9279a1fa5deb00ffa8a4f4a00da25c142d0dbd5d0fe9f0a2a76c78"
     },
     "branchB": {
       "checkpoint": {
         "block": "4",
-        "hash": "0x1dbe74f52d01491e1774bc3c3cfde77f9e3add6bdc95b3d4ceb22d214a32afd9",
+        "hash": "0xdde998a6f3556e018dc9d62aab3db779b8b1132a72865d31a9897a671a1771db",
         "stale": false,
         "reason": null
       },
-      "withdrawalBlockHash": "0x1dbe74f52d01491e1774bc3c3cfde77f9e3add6bdc95b3d4ceb22d214a32afd9"
+      "withdrawalBlockHash": "0xdde998a6f3556e018dc9d62aab3db779b8b1132a72865d31a9897a671a1771db"
     },
     "sameWithdrawalTxHash": "0x9e94342fbaab014e8db6a509d8113464804128743cdbd1443a431e2306d23a27",
     "rollback": {
