@@ -6,7 +6,7 @@ import pg from 'pg';
 export async function freshDatabase(label: string): Promise<{ pool: pg.Pool; url: string; drop: () => Promise<void> }> {
   const adminUrl = process.env.TEST_DATABASE_ADMIN_URL;
   if (!adminUrl) throw new Error('TEST_DATABASE_ADMIN_URL is not set (run tests through `make test`)');
-  const name = `t_${label}_${randomBytes(4).toString('hex')}`.toLowerCase();
+  const name = `t_${label.replace(/[^a-z0-9_]/gi, '_')}_${randomBytes(4).toString('hex')}`.toLowerCase();
   const admin = new pg.Client({ connectionString: adminUrl });
   await admin.connect();
   await admin.query(`CREATE DATABASE ${name}`);

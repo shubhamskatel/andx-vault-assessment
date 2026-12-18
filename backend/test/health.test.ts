@@ -1,5 +1,4 @@
-// Smoke test for the Phase 0 skeleton: migrations apply idempotently and /health
-// reports not-ready before migrations and ready after.
+// /health must not claim ready before migrations; migrations are idempotent.
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildServer } from '../src/api/server.js';
@@ -18,10 +17,10 @@ afterAll(async () => {
 
 describe('/health', () => {
   it('is 503 before migrations and 200 after; migrations are idempotent', async () => {
-    const app = buildServer({ pool });
+    const app = buildServer({ pool, namespace: async () => null, cursorSecret: 'x', datasetKind: 'chain', logLevel: 'silent' });
     const before = await app.inject({ method: 'GET', url: '/health' });
     expect(before.statusCode).toBe(503);
-    expect(before.json().migrations).toBe('pending');
+    expect(before.json()).toMatchObject({ ready: false, migrations: 'pending' });
 
     const first = await migrate(pool, undefined, () => {});
     expect(first.length).toBeGreaterThan(0);
@@ -30,7 +29,8 @@ describe('/health', () => {
 
     const after = await app.inject({ method: 'GET', url: '/health' });
     expect(after.statusCode).toBe(200);
-    expect(after.json()).toMatchObject({ ready: true, database: 'ok', migrations: 'current' });
+    // Process is ready, but there is no deployment yet, so the data is not claimed healthy.
+    expect(after.json()).toMatchObject({ ready: true, dataHealthy: false, migrations: 'current', indexer: { status: 'no_deployment' } });
     await app.close();
   });
 });
