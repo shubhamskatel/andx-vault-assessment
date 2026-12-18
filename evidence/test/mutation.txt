@@ -9,11 +9,11 @@
 [FAIL: next call did not revert as expected] test_concurrentNonceReuse_onlyOneSucceeds() (gas: 171117)
 [FAIL: next call did not revert as expected] test_reject_replay() (gas: 137837)
 [FAIL: assertion failed: 0 != 1] test_withdraw_anySubmitter_paysRecipient_incrementsNonce() (gas: 128727)
-Suite result: FAILED. 30 passed; 4 failed; 0 skipped; finished in 734.81ms (34.52ms CPU time)
+Suite result: FAILED. 30 passed; 4 failed; 0 skipped; finished in 729.92ms (37.48ms CPU time)
 [FAIL: nonce used twice: 2 > 1]
 [FAIL: nonce != model: 0 != 1]
-Suite result: FAILED. 2 passed; 2 failed; 0 skipped; finished in 945.65ms (2.97s CPU time)
-Ran 2 test suites in 946.00ms (1.68s CPU time): 32 tests passed, 6 failed, 0 skipped (38 total tests)
+Suite result: FAILED. 2 passed; 2 failed; 0 skipped; finished in 1.48s (3.52s CPU time)
+Ran 2 test suites in 1.48s (2.21s CPU time): 32 tests passed, 6 failed, 0 skipped (38 total tests)
 [FAIL: callback saw incremented nonce: 0 != 1] test_callbackRecipient_reentryBlocked_accountingExact() (gas: 977967)
 [FAIL: next call did not revert as expected] test_concurrentNonceReuse_onlyOneSucceeds() (gas: 171117)
 [FAIL: next call did not revert as expected] test_reject_replay() (gas: 137837)
@@ -30,10 +30,10 @@ RESULT missing-nonce-increment: killed (tests failed as expected)
 >         if (block.timestamp >= auth.deadline) revert Expired(auth.deadline, block.timestamp);
 --- forge test on mutant (expected: FAIL)
 [FAIL: Expired(1700000000 [1.7e9], 1700000000 [1.7e9])] test_deadline_equalToTimestamp_succeeds() (gas: 75504)
-Suite result: FAILED. 33 passed; 1 failed; 0 skipped; finished in 696.60ms (40.99ms CPU time)
+Suite result: FAILED. 33 passed; 1 failed; 0 skipped; finished in 694.07ms (46.42ms CPU time)
 [FAIL: a valid withdrawal failed: 1 != 2]
-Suite result: FAILED. 3 passed; 1 failed; 0 skipped; finished in 824.54ms (2.69s CPU time)
-Ran 2 test suites in 824.92ms (1.52s CPU time): 36 tests passed, 2 failed, 0 skipped (38 total tests)
+Suite result: FAILED. 3 passed; 1 failed; 0 skipped; finished in 825.00ms (2.70s CPU time)
+Ran 2 test suites in 825.38ms (1.52s CPU time): 36 tests passed, 2 failed, 0 skipped (38 total tests)
 [FAIL: Expired(1700000000 [1.7e9], 1700000000 [1.7e9])] test_deadline_equalToTimestamp_succeeds() (gas: 75504)
 [FAIL: a valid withdrawal failed: 1 != 2]
 RESULT exclusive-deadline: killed (tests failed as expected)
@@ -45,14 +45,14 @@ RESULT exclusive-deadline: killed (tests failed as expected)
 ---
 >     function withdraw(Withdraw calldata auth, bytes calldata signature) external {
 --- forge test on mutant (expected: FAIL)
-[FAIL: next call did not revert as expected] test_callbackRecipient_bubblingRevert_revertsEverything() (gas: 1077906)
-[FAIL: assertion failed: 2 != 1] test_callbackRecipient_reentryBlocked_accountingExact() (gas: 1078967)
-Suite result: FAILED. 32 passed; 2 failed; 0 skipped; finished in 1.35s (59.61ms CPU time)
 [FAIL: re-entrant withdrawal succeeded: 1 != 0]
 [FAIL: balance != model: 118641 != 118642]
 [FAIL: liability != model: 1008677711506605934183271 != 1008677711506605934183272]
-Suite result: FAILED. 1 passed; 3 failed; 0 skipped; finished in 1.35s (4.44s CPU time)
-Ran 2 test suites in 1.35s (2.69s CPU time): 33 tests passed, 5 failed, 0 skipped (38 total tests)
+Suite result: FAILED. 1 passed; 3 failed; 0 skipped; finished in 1.37s (4.45s CPU time)
+[FAIL: next call did not revert as expected] test_callbackRecipient_bubblingRevert_revertsEverything() (gas: 1077906)
+[FAIL: assertion failed: 2 != 1] test_callbackRecipient_reentryBlocked_accountingExact() (gas: 1078967)
+Suite result: FAILED. 32 passed; 2 failed; 0 skipped; finished in 1.39s (1.40s CPU time)
+Ran 2 test suites in 1.39s (2.76s CPU time): 33 tests passed, 5 failed, 0 skipped (38 total tests)
 [FAIL: next call did not revert as expected] test_callbackRecipient_bubblingRevert_revertsEverything() (gas: 1077906)
 [FAIL: assertion failed: 2 != 1] test_callbackRecipient_reentryBlocked_accountingExact() (gas: 1078967)
 [FAIL: re-entrant withdrawal succeeded: 1 != 0]
@@ -61,4 +61,4 @@ Ran 2 test suites in 1.35s (2.69s CPU time): 33 tests passed, 5 failed, 0 skippe
 RESULT no-reentrancy-guard-on-withdraw: killed (tests failed as expected)
 
 --- original restored; forge test on original (expected: PASS)
-Ran 2 test suites in 846.12ms (1.69s CPU time): 38 tests passed, 0 failed, 0 skipped (38 total tests)
+Ran 2 test suites in 872.18ms (906.42ms CPU time): 38 tests passed, 0 failed, 0 skipped (38 total tests)

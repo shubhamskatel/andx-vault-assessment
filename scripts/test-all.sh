@@ -29,5 +29,23 @@ section "backend: typecheck"
 section "backend: vitest"
 (cd backend && npx vitest run)
 
+section "dsa: fixture through the real JSON-lines adapter (stdin -> stdout)"
+node -e 'for (const c of require("./docs/fixtures/scheduler.json")) console.log(JSON.stringify(c.input))' \
+  | node backend/dist/bin/dsa.js 2>/dev/null > /tmp/dsa-actual.jsonl
+node -e '
+  const fs = require("fs");
+  const expected = require("./docs/fixtures/scheduler.json").map((c) => JSON.stringify(c.expected));
+  const actual = fs.readFileSync("/tmp/dsa-actual.jsonl", "utf8").trimEnd().split("\n");
+  let ok = actual.length === expected.length;
+  expected.forEach((e, i) => { if (JSON.stringify(JSON.parse(actual[i] ?? "null")) !== e) { ok = false; console.log("line", i + 1, "expected", e, "got", actual[i]); } });
+  const summary = `dsa fixture: ${expected.length} ops, ${ok ? "all outputs match" : "MISMATCH"}`;
+  console.log(summary);
+  fs.writeFileSync("evidence/test/dsa-fixture.txt", summary + "\n");
+  process.exit(ok ? 0 : 1);
+'
+
+section "dsa: deliberate mutation (stale index in swap must fail the tests)"
+bash scripts/dsa-mutation.sh backend evidence/test/dsa-mutation.txt
+
 echo
 echo "ALL TESTS PASSED"

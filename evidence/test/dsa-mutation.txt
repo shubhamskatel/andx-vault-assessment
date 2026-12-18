@@ -1,0 +1,23 @@
+===== MUTATION: swap() does not update pos for the node that moved down
+229c229
+<     this.pos.set(na.id, b);
+---
+>     // MUTANT: index of the node moved down is not updated
+--- vitest scheduler.test.ts on mutant (expected: FAIL)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+Error: I2: pos[b]=1 but node is at 0
+    169|       if (this.pos.get(n.id) !== i) throw new Error(`I2: pos[${n.id}]=…
+Error: I2: pos[j0]=0 but node is at 15
+    169|       if (this.pos.get(n.id) !== i) throw new Error(`I2: pos[${n.id}]=…
+Error: I2: pos[c14]=0 but node is at 7
+    169|       if (this.pos.get(n.id) !== i) throw new Error(`I2: pos[${n.id}]=…
+Error: I2: pos[_]=1 but node is at 0
+    169|       if (this.pos.get(n.id) !== i) throw new Error(`I2: pos[${n.id}]=…
+Error: I2: pos[b4]=0 but node is at 2
+    169|       if (this.pos.get(n.id) !== i) throw new Error(`I2: pos[${n.id}]=…
+Error: I2: pos[zero]=1 but node is at 0
+RESULT: killed (tests failed as expected)
+
+--- behaviour on the mutant: upsert a(due 10), upsert b(due 5) [b sifts up past a], cancel b
+cancel(b) -> true
+remaining -> [{"id":"b","dueMs":5,"priority":0}] (correct: only a remains)

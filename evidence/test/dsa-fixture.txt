@@ -1,0 +1,1 @@
+dsa fixture: 15 ops, all outputs match

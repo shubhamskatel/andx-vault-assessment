@@ -1,0 +1,98 @@
+{
+  "generatedAt": "2026-12-18T14:47:46.183Z",
+  "kind": "MEASURED",
+  "seed": 1095648344,
+  "gcExposed": true,
+  "node": "v24.22.0",
+  "platform": "Linux 6.10.14-linuxkit arm64",
+  "cpu": {
+    "model": "unknown",
+    "logicalCores": 10
+  },
+  "totalMemoryMB": 7837.33,
+  "peakRssMB": 134.87,
+  "note": "Run inside the Docker tools container; CPU/memory are those visible to the Docker VM.",
+  "results": [
+    {
+      "name": "insert 10000 live entries",
+      "liveEntriesBefore": 0,
+      "ops": {
+        "upsert": 10000
+      },
+      "ms": 5.97,
+      "nsPerOp": 597,
+      "liveEntriesAfter": 10000,
+      "heapUsedDeltaMB": 1.25
+    },
+    {
+      "name": "popDue drain 10000 (limit 1000)",
+      "liveEntriesBefore": 10000,
+      "ops": {
+        "popDueCalls": 10,
+        "entriesPopped": 10000
+      },
+      "ms": 6.56,
+      "nsPerOp": 655,
+      "liveEntriesAfter": 0,
+      "heapUsedDeltaMB": -1.11
+    },
+    {
+      "name": "insert 100000 live entries",
+      "liveEntriesBefore": 0,
+      "ops": {
+        "upsert": 100000
+      },
+      "ms": 43.59,
+      "nsPerOp": 436,
+      "liveEntriesAfter": 100000,
+      "heapUsedDeltaMB": 11.87
+    },
+    {
+      "name": "popDue drain 100000 (limit 1000)",
+      "liveEntriesBefore": 100000,
+      "ops": {
+        "popDueCalls": 100,
+        "entriesPopped": 100000
+      },
+      "ms": 90.02,
+      "nsPerOp": 899,
+      "liveEntriesAfter": 0,
+      "heapUsedDeltaMB": -11.03
+    },
+    {
+      "name": "100,000 reschedules on 100k live entries",
+      "liveEntriesBefore": 100000,
+      "ops": {
+        "upsertExisting": 100000
+      },
+      "ms": 32.04,
+      "nsPerOp": 320,
+      "liveEntriesAfter": 100000,
+      "heapUsedDeltaMB": -0.02
+    },
+    {
+      "name": "100,000 cancels (50k present, 50k absent) on 100k live entries",
+      "liveEntriesBefore": 100000,
+      "ops": {
+        "cancel": 100000
+      },
+      "ms": 17.8,
+      "nsPerOp": 178,
+      "liveEntriesAfter": 50000,
+      "heapUsedDeltaMB": -15.69,
+      "notes": "cancel returned true 50000 times"
+    },
+    {
+      "name": "churn: same 10 ids updated 1,000,000 times",
+      "liveEntriesBefore": 10,
+      "ops": {
+        "upsertExisting": 1000000
+      },
+      "ms": 117.1,
+      "nsPerOp": 117,
+      "liveEntriesAfter": 10,
+      "heapUsedDeltaMB": 0.01,
+      "notes": "[{\"updates\":200000,\"heapUsedMB\":5.12,\"liveEntries\":10,\"backingArrayLength\":10},{\"updates\":400000,\"heapUsedMB\":5.12,\"liveEntries\":10,\"backingArrayLength\":10},{\"updates\":600000,\"heapUsedMB\":5.13,\"liveEntries\":10,\"backingArrayLength\":10},{\"updates\":800000,\"heapUsedMB\":5.13,\"liveEntries\":10,\"backingArrayLength\":10},{\"updates\":1000000,\"heapUsedMB\":5.13,\"liveEntries\":10,\"backingArrayLength\":10}]"
+    }
+  ]
+}

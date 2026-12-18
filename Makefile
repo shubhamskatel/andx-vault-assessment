@@ -5,7 +5,7 @@ COMPOSE ?= docker compose
 PROFILE ?= baseline
 TARGET  ?= http://api-perf:8080
 
-.PHONY: up seed test dsa load down reset logs ps
+.PHONY: up seed test dsa bench load down reset logs ps
 
 ## Build and start the stack, wait until every service is healthy. Idempotent, non-destructive.
 up:
@@ -24,6 +24,10 @@ test:
 ## Example: make -s dsa < ops.jsonl   (use -s so make does not echo the command to stdout)
 dsa:
 	@$(COMPOSE) --profile tools run --rm -T --quiet-pull tools node backend/dist/bin/dsa.js
+
+## Scheduler benchmark (10k/100k entries, 100k reschedules/cancels, churn) -> evidence/dsa/bench.json
+bench:
+	$(COMPOSE) --profile tools run --rm --build tools node --expose-gc backend/dist/bin/dsa-bench.js evidence/dsa/bench.json
 
 ## Bounded load run against the synthetic perf API. PROFILE=baseline|arrival|full|arrival-capacity.
 ## Never defaults to 10,000 VUs: PROFILE=full must be requested explicitly.
