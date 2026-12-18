@@ -1,0 +1,97 @@
+{
+  "description": "Symbolic reducer fixture, not JSON-RPC. All amounts are wei strings. Replace symbolic hashes/owners with real values for integration tests. Each event has transactionIndex=0, logIndex=0. A block batch is atomic.",
+  "initial": {
+    "checkpoint": "h10",
+    "block": 10,
+    "balances": {
+      "alice": "0",
+      "bob": "0"
+    },
+    "nonces": {
+      "alice": "0",
+      "bob": "0"
+    }
+  },
+  "branchA": [
+    {
+      "height": 11,
+      "hash": "h11",
+      "parent": "h10",
+      "tx": "t1",
+      "kind": "deposit",
+      "owner": "alice",
+      "amount": "1000"
+    },
+    {
+      "height": 12,
+      "hash": "h12a",
+      "parent": "h11",
+      "tx": "t2",
+      "kind": "withdrawal",
+      "owner": "alice",
+      "recipient": "bob",
+      "amount": "300",
+      "nonce": "0"
+    },
+    {
+      "height": 13,
+      "hash": "h13a",
+      "parent": "h12a",
+      "tx": "t3",
+      "kind": "deposit",
+      "owner": "bob",
+      "amount": "200"
+    }
+  ],
+  "expectedA": {
+    "balances": {
+      "alice": "700",
+      "bob": "200"
+    },
+    "nonces": {
+      "alice": "1",
+      "bob": "0"
+    },
+    "liability": "900"
+  },
+  "replaceAfter": 11,
+  "branchB": [
+    {
+      "height": 12,
+      "hash": "h12b",
+      "parent": "h11",
+      "tx": "t4",
+      "kind": "deposit",
+      "owner": "alice",
+      "amount": "50"
+    },
+    {
+      "height": 13,
+      "hash": "h13b",
+      "parent": "h12b",
+      "tx": "t2",
+      "kind": "withdrawal",
+      "owner": "alice",
+      "recipient": "bob",
+      "amount": "300",
+      "nonce": "0"
+    }
+  ],
+  "expectedB": {
+    "balances": {
+      "alice": "750",
+      "bob": "0"
+    },
+    "nonces": {
+      "alice": "1",
+      "bob": "0"
+    },
+    "liability": "750",
+    "canonicalEventCount": 3
+  },
+  "checks": [
+    "Replay branch B twice: unchanged.",
+    "Cursor snapshot h13a becomes CURSOR_REORG.",
+    "t2 in a new block must be canonical once; t3 is orphaned."
+  ]
+}

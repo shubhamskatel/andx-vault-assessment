@@ -1,0 +1,26 @@
+ANDX ENGINEERING ASSESSMENTS | VERSION 3.0 | 03 DECEMBER 2026
+
+TIME AND SCOPE
+You have 24 elapsed hours from the start time agreed in your invitation. This is a delivery window, not a request to work continuously. Plan roughly 12-16 focused hours; this is a design estimate, not a measured candidate completion time. Stop adding features when the required flow works and spend the remaining time on tests, recovery and evidence. Submit partial work with clear limitations if necessary.
+
+Choose the stack listed for your role. One working platform and one small flow are sufficient. No paid service, public deployment, mainnet, real money, production credential, cloud account or app-store submission is required. Extra features earn no bonus. Libraries and AI assistance are allowed; write the required data structure yourself. Use established cryptographic libraries.
+
+READING ORDER
+1. Assessment.pdf: role brief, acceptance rules and scoring.
+2. SPECIFICATION.txt: searchable copy of the same requirements.
+3. DATA-STRUCTURES.txt and fixtures/scheduler.json: exact algorithm contract.
+4. LOAD-TESTING.txt: workload, evidence and capacity rules.
+5. SUBMISSION.txt and templates/: delivery checklist and concise report templates.
+Mobile candidates also read mock-api/CONTRACT.txt. Full-stack candidates also read interfaces/IAndxVault.sol and fixtures/reorg.json.
+
+PRIORITY
+First establish the working core flow. Next make state durable and safe. Then test adversarial/failure paths and the data structure. Finish with measured load tests and the report. Document any omission explicitly; a design paragraph does not count as an implemented requirement.
+
+REVIEW
+100 points, with the weights published in your role specification. Correctness and evidence matter more than visual polish or framework choice. We review code, independently reproduce selected tests and discuss the implementation in a 45-minute walkthrough after submission. You should be able to explain and modify the important parts. AI use itself carries no penalty. Record tools used, where they helped, and two suggestions you verified, corrected or rejected.
+
+DELIVERY
+Return a source ZIP or accessible repository with an immutable commit ID, the exact commands, test evidence and a 3-5 minute screen recording. Never include node_modules, SDKs, build caches or real secrets. For mobile, include the platform artifact described in the role brief. Use the reply channel from your invitation. The sender will confirm your start, deadline, timezone and submission destination before the clock begins.
+
+REFERENCE POLICY
+The written acceptance rules define this exercise. The mock service is a lab fixture, not a production security reference. If a fixture contradicts the written rules, document a minimal reproduction and your assumption; do not spend the assessment reverse engineering unrelated fixture internals. Clarifications that change requirements will be shared with all candidates.

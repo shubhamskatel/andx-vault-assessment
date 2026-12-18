@@ -1,0 +1,137 @@
+[
+  {
+    "input": {
+      "op": "peek"
+    },
+    "expected": null
+  },
+  {
+    "input": {
+      "op": "cancel",
+      "id": "missing"
+    },
+    "expected": false
+  },
+  {
+    "input": {
+      "op": "upsert",
+      "entry": {
+        "id": "a",
+        "dueMs": 10,
+        "priority": 1
+      }
+    },
+    "expected": null
+  },
+  {
+    "input": {
+      "op": "upsert",
+      "entry": {
+        "id": "b",
+        "dueMs": 10,
+        "priority": 0
+      }
+    },
+    "expected": null
+  },
+  {
+    "input": {
+      "op": "size"
+    },
+    "expected": 2
+  },
+  {
+    "input": {
+      "op": "peek"
+    },
+    "expected": {
+      "id": "b",
+      "dueMs": 10,
+      "priority": 0
+    }
+  },
+  {
+    "input": {
+      "op": "popDue",
+      "nowMs": 9,
+      "limit": 10
+    },
+    "expected": []
+  },
+  {
+    "input": {
+      "op": "upsert",
+      "entry": {
+        "id": "a",
+        "dueMs": 8,
+        "priority": 9
+      }
+    },
+    "expected": null
+  },
+  {
+    "input": {
+      "op": "popDue",
+      "nowMs": 8,
+      "limit": 1
+    },
+    "expected": [
+      {
+        "id": "a",
+        "dueMs": 8,
+        "priority": 9
+      }
+    ]
+  },
+  {
+    "input": {
+      "op": "upsert",
+      "entry": {
+        "id": "b",
+        "dueMs": 20,
+        "priority": 0
+      }
+    },
+    "expected": null
+  },
+  {
+    "input": {
+      "op": "popDue",
+      "nowMs": 10,
+      "limit": 10
+    },
+    "expected": []
+  },
+  {
+    "input": {
+      "op": "upsert",
+      "entry": {
+        "id": "x",
+        "dueMs": -1,
+        "priority": 0
+      }
+    },
+    "expected": {
+      "error": "INVALID_INPUT"
+    }
+  },
+  {
+    "input": {
+      "op": "size"
+    },
+    "expected": 1
+  },
+  {
+    "input": {
+      "op": "cancel",
+      "id": "b"
+    },
+    "expected": true
+  },
+  {
+    "input": {
+      "op": "size"
+    },
+    "expected": 0
+  }
+]

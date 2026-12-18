@@ -1,0 +1,82 @@
+[
+  {
+    "path": "Assessment.pdf",
+    "sha256": "3b53b671ed4f64447b1f7adc69b297f7198d99034861d49f857cbd0f4cde6716",
+    "bytes": 112239
+  },
+  {
+    "path": "DATA-STRUCTURES.txt",
+    "sha256": "1fbcb09ce17389823e679ebf51cb0b27c014999444f69c882829795178f64851",
+    "bytes": 3349
+  },
+  {
+    "path": "LOAD-TESTING.txt",
+    "sha256": "d36f8dde1b197650c16a2606ee5786059770f9a462f518be3926c5e6f18b03bc",
+    "bytes": 5503
+  },
+  {
+    "path": "REFERENCES.txt",
+    "sha256": "4f9d6bc4beafd0e5bb946480bcdc8522845b2356e7f5129b84251a60293bd7bb",
+    "bytes": 744
+  },
+  {
+    "path": "SPECIFICATION.txt",
+    "sha256": "2e8308197b04c54667baa6672717091ce4e37779d85ad97425e33eadf69426db",
+    "bytes": 12204
+  },
+  {
+    "path": "START-HERE.txt",
+    "sha256": "b51845bcf201912ccf7c2eec951eb0b4716c68aa9ea8c9d57021e34808511702",
+    "bytes": 2958
+  },
+  {
+    "path": "SUBMISSION.txt",
+    "sha256": "444396c61c9a90d22a1b294ad2bfdafb279a0ef4f02a69220a99ab50eaf6b65f",
+    "bytes": 3419
+  },
+  {
+    "path": "fixtures/reorg.json",
+    "sha256": "fb05cfe31d62ab9f207a3dc97366c3efa78fe8da3d3c7cd45f8433c2414b0bc7",
+    "bytes": 1954
+  },
+  {
+    "path": "fixtures/scheduler.json",
+    "sha256": "d08c84a779859baa9333c57e923f834e6204e575f3debad1449780879f06c34a",
+    "bytes": 1839
+  },
+  {
+    "path": "interfaces/IAndxVault.sol",
+    "sha256": "653114c385209f366eb876a51760d5e29638f8e5c6c0af3d7cc653d87fdf715c",
+    "bytes": 752
+  },
+  {
+    "path": "load/README.txt",
+    "sha256": "27fdd8338ca628896e796bdfe9269bb0098794558473ba57f9cbb1446a843717",
+    "bytes": 2926
+  },
+  {
+    "path": "load/accounts.json",
+    "sha256": "81ecc34786a6cb624531f98f1a455f198473454c9c0238d7157af95678946562",
+    "bytes": 460001
+  },
+  {
+    "path": "load/read-workload.js",
+    "sha256": "3488f1b146d823aacc912546f8a68e5053498d008c2db98e9c327e84620f590b",
+    "bytes": 3565
+  },
+  {
+    "path": "templates/AI_USAGE.txt",
+    "sha256": "7e1057e3e30e7d523c8416ec311672180785b1db43bf02c3f35219ece882ff26",
+    "bytes": 200
+  },
+  {
+    "path": "templates/REPORT.txt",
+    "sha256": "eb9dc4c41a769b079a75f190360d5636ae66695a6a51ab81ed10fbec988ef7b3",
+    "bytes": 642
+  },
+  {
+    "path": "templates/submission.json",
+    "sha256": "a1d26bc51ed2aa8bb3d20f3a23288c7acabac8c5a1ee8da867d338783d236f63",
+    "bytes": 392
+  }
+]

@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+.git
+.env
+web
+evidence
+deployments
+load
+contracts/out
+contracts/cache
+contracts/broadcast
+**/.DS_Store

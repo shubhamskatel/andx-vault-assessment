@@ -1,0 +1,9 @@
+REPORT TEMPLATE (target <=1,800 words; logs excluded)
+1. Implemented / partial / omitted, with acceptance-section references.
+2. Architecture and state diagram; durable versus derived data; invariants.
+3. Data structure operations, invariants, time/memory bounds and benchmarks.
+4. Fundamental answers (five role questions, <=120 words each).
+5. Threat model, three prioritized risks, controls, evidence and limitations.
+6. Test matrix: case -> command -> observed result -> evidence path; include mutation.
+7. Performance: measured/estimated/not-run table and scaling note (<=500 words).
+8. Most important remaining limitation and next fix.

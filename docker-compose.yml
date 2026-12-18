@@ -1,0 +1,185 @@
+# AndX vault local stack. Everything here is TEST-ONLY: the local chain, its well-known
+# dev keys and the dummy database password are not production credentials.
+#
+# Profiles:
+#   (default) anvil, postgres, migrate, indexer, api, web
+#   test      postgres-test (tmpfs, throwaway) + tools runner used by `make test`
+#   tools     tools runner used by `make seed` / `make dsa`
+#   perf      postgres-perf (separate volume) + migrate-perf + api-perf, synthetic dataset
+#   load      k6
+name: andx
+
+x-backend: &backend
+  build: { context: ./backend }
+  image: andx-backend:local
+  environment: &backend-env
+    DATABASE_URL: postgres://andx:${POSTGRES_PASSWORD:-andx_local_dev}@postgres:5432/andx
+    RPC_URL: http://anvil:8545
+    CHAIN_ID: "31337"
+    DEPLOYMENTS_PATH: /deployments/deployments.json
+    CURSOR_HMAC_SECRET: ${CURSOR_HMAC_SECRET:-local-dev-only-not-a-secret}
+    LOG_LEVEL: ${LOG_LEVEL:-info}
+  volumes:
+    - ./deployments:/deployments:ro
+
+x-pg-health: &pg-health
+  test: ["CMD-SHELL", "pg_isready -U andx -d andx"]
+  interval: 2s
+  timeout: 3s
+  retries: 30
+
+services:
+  anvil:
+    image: ghcr.io/foundry-rs/foundry:v1.5.0
+    # Named volumes are root-owned; anvil must be able to write its state file.
+    user: root
+    entrypoint: ["anvil"]
+    command:
+      - --host=0.0.0.0
+      - --chain-id=31337
+      # Persist chain state across `make down` / `make up`.
+      - --state=/data/state.json
+      - --state-interval=1
+      - --preserve-historical-states
+    ports: ["127.0.0.1:${ANVIL_HOST_PORT:-8545}:8545"]
+    volumes: [anvil-data:/data]
+    healthcheck:
+      test: ["CMD", "cast", "block-number", "--rpc-url", "http://127.0.0.1:8545"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16.11-alpine
+    environment:
+      POSTGRES_USER: andx
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-andx_local_dev}
+      POSTGRES_DB: andx
+    ports: ["127.0.0.1:${PG_HOST_PORT:-55432}:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: *pg-health
+    restart: unless-stopped
+
+  migrate:
+    <<: *backend
+    command: ["node", "dist/db/migrate.js"]
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: "no"
+
+  indexer:
+    <<: *backend
+    command: ["node", "dist/indexer/main.js"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      anvil: { condition: service_healthy }
+    restart: unless-stopped
+
+  api:
+    <<: *backend
+    command: ["node", "dist/api/main.js"]
+    environment:
+      <<: *backend-env
+      API_PORT: "8080"
+      DB_POOL_MAX: "10"
+    ports: ["127.0.0.1:${API_HOST_PORT:-18080}:8080"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  web:
+    build: { context: ./web }
+    image: andx-web:local
+    ports: ["127.0.0.1:${WEB_HOST_PORT:-15173}:80"]
+    volumes:
+      - ./deployments:/deployments:ro
+    depends_on:
+      api: { condition: service_healthy }
+    restart: unless-stopped
+
+  # ---------- performance dataset (synthetic, isolated volume) ----------
+  postgres-perf:
+    profiles: [perf, load]
+    image: postgres:16.11-alpine
+    environment:
+      POSTGRES_USER: andx
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-andx_local_dev}
+      POSTGRES_DB: andx
+    ports: ["127.0.0.1:${PG_PERF_HOST_PORT:-55433}:5432"]
+    volumes: [pgperf:/var/lib/postgresql/data]
+    healthcheck: *pg-health
+    restart: unless-stopped
+
+  migrate-perf:
+    <<: *backend
+    profiles: [perf, load]
+    command: ["node", "dist/db/migrate.js"]
+    environment:
+      <<: *backend-env
+      DATABASE_URL: postgres://andx:${POSTGRES_PASSWORD:-andx_local_dev}@postgres-perf:5432/andx
+    depends_on:
+      postgres-perf: { condition: service_healthy }
+    restart: "no"
+
+  api-perf:
+    <<: *backend
+    profiles: [perf, load]
+    command: ["node", "dist/api/main.js"]
+    environment:
+      <<: *backend-env
+      DATABASE_URL: postgres://andx:${POSTGRES_PASSWORD:-andx_local_dev}@postgres-perf:5432/andx
+      DATASET_KIND: synthetic
+      API_PORT: "8080"
+      DB_POOL_MAX: "20"
+    ports: ["127.0.0.1:${API_PERF_HOST_PORT:-18081}:8080"]
+    depends_on:
+      migrate-perf: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  # ---------- tests and tooling ----------
+  postgres-test:
+    profiles: [test]
+    image: postgres:16.11-alpine
+    environment:
+      POSTGRES_USER: andx
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-andx_local_dev}
+      POSTGRES_DB: andx
+    # Throwaway: test data never touches the dev or perf volumes.
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck: *pg-health
+
+  tools:
+    profiles: [test, tools]
+    build: { context: ., dockerfile: tools/Dockerfile }
+    image: andx-tools:local
+    environment:
+      RPC_URL: http://anvil:8545
+      CHAIN_ID: "31337"
+      DATABASE_URL: postgres://andx:${POSTGRES_PASSWORD:-andx_local_dev}@postgres:5432/andx
+      TEST_DATABASE_ADMIN_URL: postgres://andx:${POSTGRES_PASSWORD:-andx_local_dev}@postgres-test:5432/postgres
+    volumes:
+      - ./evidence:/repo/evidence
+      - ./deployments:/repo/contracts/deployments
+
+  k6:
+    profiles: [load]
+    image: grafana/k6:0.55.0
+    volumes:
+      - ./load:/load:ro
+      - ./evidence:/evidence
+
+volumes:
+  anvil-data:
+  pgdata:
+  pgperf:

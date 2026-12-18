@@ -1,0 +1,12 @@
+Primary technical references (consulted 03 December 2026)
+These support technical background, not undisclosed requirements or automatic certification.
+EIP-712 typed structured data; applications must supply replay protection:
+https://eips.ethereum.org/EIPS/eip-712
+OpenZeppelin cryptographic utilities and signature validation:
+https://docs.openzeppelin.com/contracts/5.x/api/utils/cryptography
+k6 open versus closed workload models:
+https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/
+k6 constant-arrival-rate executor:
+https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/constant-arrival-rate/
+OWASP MASVS mobile storage, authentication, network and platform control areas:
+https://mas.owasp.org/MASVS/

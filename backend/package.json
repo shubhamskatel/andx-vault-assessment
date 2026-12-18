@@ -1,0 +1,29 @@
+{
+  "name": "andx-backend",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "migrate": "node dist/db/migrate.js",
+    "api": "node dist/api/main.js",
+    "indexer": "node dist/indexer/main.js",
+    "dsa": "node dist/bin/dsa.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fastify/rate-limit": "11.3.0",
+    "fastify": "5.12.10",
+    "pg": "8.23.1",
+    "viem": "2.58.14"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/pg": "8.23.1",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

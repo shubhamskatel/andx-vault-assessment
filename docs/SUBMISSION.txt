@@ -1,0 +1,27 @@
+SUBMISSION CHECKLIST
+
+Provide source code, dependency lockfiles, Dockerfiles/Compose, .env.example with dummy values, deterministic seeds/migrations, tests and exact versions. Keep documentation to the provided templates where possible. Reports can be Markdown, text or PDF. Do not submit real credentials. Fixed local-chain keys and fixture tokens are test-only and must be labeled as such.
+
+Required commands, from repository root:
+make up       Build/start Docker services and wait for readiness; idempotent, no destructive reset.
+make seed     Populate deterministic demo data; idempotent. Full stack also deploys locally if needed and writes deployments.json.
+make test     Run all automated tests; nonzero on failure. Do not require a host runtime for full-stack tests.
+make dsa      JSON-lines scheduler adapter, stdin/stdout protocol in DATA-STRUCTURES.txt.
+make load     Run a bounded baseline load scenario. Configurable TARGET/PROFILE; never silently defaults to 10,000 VUs.
+make down     Stop services while preserving durable data.
+make reset    Explicitly destroy only this project's local test data and recreate it; document the effect.
+
+Mobile: Docker must run the supplied mock API and load tooling. Native build/device tests can use the platform SDK on the host: make mobile-build and make mobile-test must document prerequisites and execute the real commands. An iOS simulator does not have to run inside Docker. Android: include a debug APK. iOS-only: include a simulator .app ZIP and reproducible Xcode build steps, no paid signing required. React Native/Flutter: choose one target and supply its artifact. No points for a second platform.
+
+Full stack: Compose includes a local EVM chain, persistent database, API/indexer and web app, plus optional tool services. Choose fixed stable versions, not :latest; document image versions/digests and package locks. Services should be ready through health checks, not arbitrary sleeps. Build caches may help subsequent runs, but document first-run downloads. Expose application ports on loopback; do not require privileged containers or Docker socket mounts. Use separate persistent named volumes for normal and performance datasets.
+
+Repository deliverables:
+- README: exact setup, ports, commands, versions, assumptions and what is incomplete.
+- REPORT: architecture/state diagram, invariants, DSA complexity, failure evidence, security findings, fundamental answers and scaling note (target <=1,800 words total, raw logs excluded).
+- AI_USAGE: tools, affected areas, verification/corrections and external code attribution. No private chat transcript is required.
+- evidence/: machine-readable test outputs, randomized seeds, load summaries/raw data and relevant device/chain logs. Never manufacture logs for a run you did not execute.
+- submission.json: use the provided template; distinguish implemented, partial and omitted requirements.
+- 3-5 minute recording: one successful flow, one failure/recovery, one test result. A recording supplements runnable code.
+
+45-MINUTE WALKTHROUGH AFTER SUBMISSION
+10 minutes: trace one request and its stored state. 15: reproduce a failure or boundary case. 10: explain and adjust the data structure or a small invariant. 10: discuss performance and security tradeoffs. Explain independently; AI is allowed during the take-home, but the walkthrough checks your own understanding. No new feature build is expected.

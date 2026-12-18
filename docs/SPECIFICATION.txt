@@ -1,0 +1,61 @@
+FULL-STACK BLOCKCHAIN DEVELOPER
+Signed withdrawals that remain correct under failure
+
+01 | THE ASSIGNMENT
+Build a small local-EVM vault with a web interface and a persistent read API. A user deposits native test ETH, signs a typed withdrawal, and submits it. The API projects chain events into balances and history. Test what happens when signatures are reused, two withdrawals race, an RPC fails, a process restarts and a chain branch is replaced. The difficulty is correctness, not product breadth.
+
+Required stack: Solidity with Foundry; TypeScript for backend and browser; a SQL database with real transactions (PostgreSQL recommended); React or another familiar browser framework. Use viem or ethers and established cryptographic libraries. One local chain, chainId 31337. No token standards, bridges, upgradeability, admin dashboard, production custody, login service or gas sponsorship service is required. Read APIs expose only intentionally public on-chain data. Browser wallet integration is required; provide a test-only demo wallet option if useful, never a production private key.
+
+02 | CONTRACT: EXACT BEHAVIOR
+Implement contracts/src/AndxVault.sol, contract AndxVault, no constructor arguments, using the supplied interface. Do not change its required signatures/events. Add custom errors/helpers if useful.
+deposit(): payable; msg.value > 0; credit msg.sender by exactly msg.value. Emit Deposited(owner, amount). balances(owner), nonces(owner) and totalLiability() are public views. Nonces start at zero.
+withdraw(auth, signature): any submitter may call it. auth fields are owner, recipient, amount, nonce, deadline. owner and recipient must be nonzero, amount > 0, amount <= owner's balance, nonce equals current owner nonce, and block.timestamp <= deadline. Only a valid 65-byte ECDSA signature from the owner is accepted; reject malformed/high-s/zero-recovery signatures. EOA owners only; ERC-1271 is a discussion topic, not implementation scope.
+Domain: name "AndX Vault", version "1", current chainId, verifyingContract equal to this vault. Exact EIP-712 type: Withdraw(address owner,address recipient,uint256 amount,uint256 nonce,uint256 deadline). digest(auth) returns the exact typed-data digest. The signature must bind every field and the domain. No relayer fee.
+On success, reduce the owner's balance and total liability, increment that owner's nonce once, transfer exactly amount native wei to recipient and emit Withdrawn(owner, recipient, amount, nonce). A failed recipient transfer reverts the whole call: accounting and nonce are unchanged. Protect all relevant callback paths. Reentrancy protection must not conceal incorrect accounting.
+Do not add owner/admin sweep or minting powers. Direct plain-ETH transfers may revert; forced ETH can exist. Therefore address(vault).balance >= totalLiability, not necessarily equality. totalLiability equals the sum of tracked user balances. Distinct owners cannot spend each other's credit. Use integer wei and decimal strings in JSON; never JavaScript Number for money. Large values above 2^53 must remain exact.
+
+03 | API AND CHAIN PROJECTION
+GET /health returns readiness including DB and indexer status; it must not claim ready before migrations.
+GET /v1/accounts/:address returns {address,balanceWei,nonce,indexedBlock,indexedHash,chainHead,stale}. Amount/nonce are decimal strings. Address validation accepts valid 20-byte hex and normalizes for comparison. balanceWei and nonce are projected from canonical contract events, not per-request RPC calls. Indexed nonces derive from successful Withdrawn events; reverted transactions have no effect.
+GET /v1/accounts/:address/history?limit=50&cursor=... returns {items,nextCursor,indexedBlock,indexedHash}. Each item has {id,kind,owner,recipient,amountWei,nonce,blockNumber,blockHash,transactionHash,transactionIndex,logIndex}. kind is deposit or withdrawal; recipient/nonce are null for deposits. owner is the vault account; a withdrawal recipient does not receive vault credit. Return that owner's activity, ordered newest first by (blockNumber,transactionIndex,logIndex). Limit 1..100; malformed input returns 400. Unknown valid accounts return zero balance, nonce zero and empty history. Include chainId and contract address in the durable event namespace; event identity includes blockHash, transactionHash and logIndex.
+Cursor semantics: first page fixes a snapshot at indexedBlock/indexedHash. New blocks must not cause duplicates/skips on subsequent pages of that snapshot. Encode the ordering boundary and snapshot identity in an opaque cursor, validate its structure and account scope. If the snapshot is no longer canonical, return 409 with {code:"CURSOR_REORG"}; the UI restarts pagination. Expiring cursors is allowed if documented and explicit. Do not silently serve mixed branches. A snapshot must refer to one consistent database read transaction. The balance endpoint is current and need not use the history cursor snapshot.
+Persist headers, events, projection and checkpoint transactionally. Replaying an event has no effect. Query a bounded number of blocks per RPC request, verify parent/hash continuity, and handle temporary RPC errors with bounded retries using your custom scheduler. Logs must match the canonical block hashes being committed. Do not advance a checkpoint after an incomplete scan.
+Support reorg depths 1-3 after the deployment block: find the common ancestor, undo orphan effects and apply the replacement branch. A simple bounded rollback/replay is enough. Retain enough headers/events to support the bound. Deeper divergence must set stale=true and stop claiming healthy data; automated deep recovery is discussion-only. API views during repair must be transactionally consistent; return 503 or expose the previous consistent snapshot with stale=true. Stale status also covers detected RPC outage or lag >5 blocks. Include the reason in your own health response.
+Kill/restart the indexer at a commit boundary: no missing event, duplicate credit or checkpoint/data disagreement after recovery. Run one indexer writer; document how a second instance would be prevented from concurrently owning the checkpoint. API requests should use the database and bounded connection pools. Explain isolation, uniqueness and indexes using your actual schema.
+
+04 | WEB FLOW
+One screen is enough: connect wallet, show chain/account and vault balance, deposit, then review recipient/amount/chain and estimated transaction fee before signing a withdrawal. Submit the signed withdrawal through the wallet; an automated test must also submit it from another account. Handle rejected signature, wrong chain, insufficient balance, pending transaction, reverted receipt and stale/indexing status. A transaction hash alone is not success. Invalidate outstanding UI state if wallet account or chain changes. Refresh projected state only after reconciliation; do not claim irreversible finality after one local receipt. Explain your confirmation policy. No backend relayer, production login or public deployment is required.
+
+05 | DATA STRUCTURES AND FUNDAMENTALS
+Implement and integrate DATA-STRUCTURES.txt. Your scheduler must be used for failed indexer work, not only a standalone interview exercise.
+In REPORT, answer with your own code references, <=120 words each:
+1. What makes a SQL transaction atomic, and which failure exists if a checkpoint is committed separately from its data? Explain the isolation/locking actually used.
+2. Show one monetary value above 2^53 end to end. Why do ABI encoding, typed hashing and JSON number semantics matter here?
+3. Distinguish owner authorization nonce, transaction-sender nonce, idempotency and confirmation/finality. Which can a database UNIQUE constraint enforce, and which can it not?
+4. Explain the queue's ordering/index invariant and why cancellation/rescheduling are O(log n). Show what breaks when the moved node's index is not updated.
+5. How would ERC-1271 support change signature verification, and how would API replicas differ from indexer replicas? Design only; no implementation required.
+
+06 | SECURITY AND TEST EVIDENCE
+Write a compact threat model: assets, trusted components, malicious clients/recipients, compromised browser and unreliable RPC. Identify your three highest-impact remaining risks with concrete mitigation and residual limitation. Review your own code; an external vulnerable audit project is not required.
+Required automated cases: wrong signer/domain/chain/contract; changed recipient/amount/deadline; malformed/high-s signature; replay; deadline equal to block time and one second expired; zero and overdraft; callback recipient; recipient reverting; concurrent nonce reuse; two owners isolated; integer precision above 2^53. Show no successful replay, unauthorized payout or double debit.
+Foundry stateful invariants: exact model balances/nonces/liability, backing >= liability, and at-most-once success per owner/nonce. Run at least 128 runs x 64 depth with 3 owners, deposits, valid/invalid withdrawals, time advances and a callback receiver. Record successful action counts so an all-revert suite cannot look strong. Add one deliberate mutation (e.g. missing nonce increment); prove your test fails, then restore it.
+Off-chain tests: duplicate deliveries; out-of-order fetched results; short reorg removing a withdrawal; replacement branch reusing a transaction; restart while processing; RPC timeout/429; cursor across new blocks and reorg; inconsistent header/log response rejected. Include at least one real local-chain reorg using snapshot/revert and replacement blocks, not only a mocked reducer. fixtures/reorg.json supplies a small public accounting oracle; it is not the entire acceptance suite.
+API/browser tests: input/limit bounds, a bounded page, safe rendering of input, wrong chain and wallet account change, signed action state and receipt failure. Demonstrate the flow once end to end. Explain why read data is public and no private credentials are needed by the API. Test/limit expensive queries and rate-limited errors; a generic security checklist alone earns little credit.
+
+07 | CONCURRENCY AND OPERATIONS
+Follow LOAD-TESTING.txt, including both workload models and the race test. Provide an isolated synthetic performance seed of 10,000 accounts and 100,000 events; label it synthetic and keep it separate from actual chain-derived correctness evidence. Required history indexes and cursor logic should be the same code path in both modes. Do not load test the health endpoint or a constant cached stub.
+Dockerize the runnable local stack and tests; preserve state across make down/up. Pin dependencies, use migrations and health checks, and expose clear logs for checkpoint lag, failed retries and rollback. Do not add Kubernetes or cloud provisioning. Follow SUBMISSION.txt.
+
+08 | SCORING: 100 POINTS
+Contract correctness and Web3: 20.
+Persistent projection, consistency and recovery: 20.
+Data structures and complexity: 15.
+Security reasoning and controls: 10.
+Test quality, properties and failure evidence: 15.
+Concurrency, measurements and scaling analysis: 10.
+Working browser integration: 5.
+Reproducible Docker setup and handoff: 5.
+The 85+ band is exceptional; 72-84 is strong subject to walkthrough; 60-71 shows material gaps; below 60 does not meet this role's bar. Advancement also requires at least 12/20 contract, 12/20 projection, 9/15 DSA, 6/10 security and 9/15 testing. A reproduced unauthorized payout, replay/double-spend or unrecovered money-state corruption caps the score at 59. Missing evidence is not automatically an exploit. A small incomplete submission receives earned credit, but cannot bypass a core minimum.
+
+09 | TIME PLAN AND CUT LINE
+Suggested focused effort: setup/spec 1h; contract 2h; projection/API 3h; browser 1h; custom queue 1.5h; security/property/failure tests 3h; load/report/handoff 2.5h. About 14h total, with room inside the 24h window. These estimates have not been validated by a timed candidate pilot. If time is tight, preserve the contract, consistent projection and tests. Document UI polish or higher load stages as incomplete rather than concealing a core failure. No bonus for extra features.

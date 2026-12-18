@@ -1,0 +1,48 @@
+# AndX vault: every target runs through Docker; no host runtime besides Docker + make.
+# See README for ports and what each target touches.
+
+COMPOSE ?= docker compose
+PROFILE ?= baseline
+TARGET  ?= http://api-perf:8080
+
+.PHONY: up seed test dsa load down reset logs ps
+
+## Build and start the stack, wait until every service is healthy. Idempotent, non-destructive.
+up:
+	$(COMPOSE) up -d --build --wait
+
+## Deploy the vault if needed (writes deployments/deployments.json) and add demo data. Idempotent.
+seed: up
+	$(COMPOSE) --profile tools run --rm --build tools bash scripts/seed.sh
+
+## Run every automated test suite in Docker. Nonzero exit on any failure.
+test:
+	$(COMPOSE) --profile test up -d --wait postgres-test anvil
+	$(COMPOSE) --profile test run --rm --build tools bash scripts/test-all.sh
+
+## JSON-lines scheduler adapter: one op per stdin line -> one JSON result per stdout line.
+## Example: make -s dsa < ops.jsonl   (use -s so make does not echo the command to stdout)
+dsa:
+	@$(COMPOSE) --profile tools run --rm -T --quiet-pull tools node backend/dist/bin/dsa.js
+
+## Bounded load run against the synthetic perf API. PROFILE=baseline|arrival|full|arrival-capacity.
+## Never defaults to 10,000 VUs: PROFILE=full must be requested explicitly.
+load:
+	@echo "load testing is added in Phase 6 (PROFILE=$(PROFILE) TARGET=$(TARGET))"; exit 1
+
+## Stop services, keep all data volumes (chain state, database, perf database).
+down:
+	$(COMPOSE) --profile '*' down
+
+## DESTRUCTIVE for this project only: deletes the andx_* volumes (chain state, dev DB, perf DB)
+## and deployments.json, then starts a fresh stack.
+reset:
+	$(COMPOSE) --profile '*' down -v --remove-orphans
+	rm -f deployments/deployments.json
+	$(MAKE) up
+
+logs:
+	$(COMPOSE) logs -f --tail=100
+
+ps:
+	$(COMPOSE) ps

@@ -1,0 +1,30 @@
+LOAD TESTING | USERS, THROUGHPUT AND EVIDENCE
+
+PURPOSE
+Show that you can design, run and interpret a concurrent-user test. A configured target is not a measured result. 10,000 rows, 10,000 sequential calls, 10,000 idle sockets and 10,000 active users are different claims. A virtual user (VU) is one simulated session with think time, not necessarily an in-flight request.
+
+WORKLOAD A: ACTIVE SESSIONS (closed model)
+Use 10,000 deterministic identities; each VU keeps one identity for its lifetime. Every iteration makes ONE request, then waits a seeded 4-6 seconds. Mix 80% history reads and 20% account/balance reads. Full stack: use your API, seeded with 10,000 addresses and 100,000 activity records in a separate performance database. Mobile: use the supplied API, load-user-00000 through load-user-09999, with their fixture bearer tokens. The mobile app is profiled separately; this is not 10,000 running emulators.
+Provide a runnable ramp: 0->100 VUs in 30s, hold 60s; ->1,000 in 60s, hold 60s; ->10,000 in 120s, hold 120s; ->0 in 30s. Both role packages include a parameterized k6 read-workload starter. Add correctness checks and reports relevant to your implementation.
+
+WORKLOAD B: ARRIVAL RATE (open model)
+Provide a separate constant-arrival-rate run: 100 iterations/second for 60 seconds, one request per iteration, no think-time sleep. Also configure a 2,000 iterations/second profile for capacity investigation. Declare preallocated/max VUs and report dropped_iterations. The 2,000/s setting is an independent target, not proof of 10,000-user support. For the closed model, throughput is approximately N/(response time + think time); use measured values, not a fixed equivalence.
+
+WHAT MUST ACTUALLY RUN
+Run a 100-VU, 60-second steady phase (after warm-up) AND the 100/s arrival-rate test. Attempt higher steps only while your machine is stable. If your machine cannot sustain a mandatory baseline, retain the failure output, run the largest stable lower level and explain the bottleneck; it earns partial rather than fabricated evidence. Full 10,000 VUs is a required runnable configuration and capacity analysis, not a mandatory paid run or a pass/fail hardware contest. Label every number MEASURED, ESTIMATED or NOT RUN. There is no requirement to rent infrastructure.
+
+TARGETS, NOT MAGIC PASS CLAIMS
+At the 100-VU measured steady phase: read p95 <=300ms, p99 <=1,000ms, unexpected errors <1%, and zero incorrect returned identities, balances or duplicate IDs. Report target misses honestly. Evaluate baseline normal traffic separately from injected faults. Timeouts, 429s and 5xx must remain visible in total request counts even when expected in a fault scenario. Rate-limited responses cannot make a run appear successful simply because they are fast. Report successful throughput as well as attempted throughput.
+
+WRITE CONTENTION / RECOVERY (separate correctness scenario)
+Full stack: send 20 concurrent transactions using the SAME signed withdrawal via distinct pre-funded submitter accounts, so relayer account nonce conflicts do not hide application behavior. At most one withdrawal may succeed; reconcile actual receipt statuses, vault balance, recipient delta and emitted events. Also try different signatures spending the same owner balance; aggregate successful withdrawals cannot exceed deposits. No throughput SLO is imposed on local-chain writes.
+Mobile: use 20 concurrent identical transfer submissions for one user/key; require one stored transfer and one balance debit. Repeat with different keys that compete for a balance too small for all requests. In the app, demonstrate rapid taps and a lost response; the same logical intent retains its idempotency key. This tests client behavior and your test design, not your ability to optimize the supplied backend.
+
+RECONNECT BURST
+Provide a test/model of 1,000 clients reconnecting over a 10-second window after an outage. Compare fixed immediate retries with bounded exponential backoff plus jitter. Run at least 100 simulated clients locally. Report aggregate requests over time and why timers/connectivity callbacks must not multiply retry loops. No need to implement WebSockets.
+
+REPORT evidence/load/
+Save exact command, commit ID, dataset seed/counts, warm-up/measurement windows, raw k6 JSON or time-series output, summary, CPU/RAM/OS, Docker limits, generator/service CPU and memory, achieved VUs/RPS, p50/p95/p99, successful/failed/dropped work and correctness results. Break out metrics by endpoint and steady stage; aggregate ramp percentiles alone are inadequate. Show a query plan/index explanation for full stack; show device frame/memory traces for mobile. Identify whether the generator, service, database or device saturated. Give one measured bottleneck, one supported improvement and one explicit limit of your evidence.
+
+SCALING NOTE (maximum 500 words)
+Estimate 10,000-user request load from the stated behavior. Address connection pools, caching with freshness, bounded queues, admission control and backpressure, database indexes, observability, retry amplification and operational recovery. Full stack: separate chain settlement capacity from HTTP-read capacity, and explain single-writer indexer ownership when API replicas scale. Mobile: explain why 10,000 users affect backend traffic while one-device rendering, battery and memory require different measurements. State how you would coordinate multiple load generators without duplicate identities or misleading combined percentile averages.

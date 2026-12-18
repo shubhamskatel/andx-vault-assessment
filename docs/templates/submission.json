@@ -1,0 +1,19 @@
+{
+  "candidate": "",
+  "role": "",
+  "commit": "",
+  "startedAtISO8601": "",
+  "submittedAtISO8601": "",
+  "platform": "",
+  "setupCommand": "make up",
+  "testCommand": "make test",
+  "implemented": [],
+  "partial": [],
+  "omitted": [],
+  "evidencePaths": [],
+  "loadMeasuredMaxVUs": null,
+  "loadMeasuredRPS": null,
+  "deviceOrMachine": "",
+  "aiUsageFile": "",
+  "recordingPathOrURL": ""
+}

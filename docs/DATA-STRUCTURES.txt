@@ -1,0 +1,25 @@
+DATA STRUCTURES | SHARED CONTRACT
+
+Implement an indexed priority queue in your application language and use it in the actual application: RPC retry work for full stack; pending-transfer retries for mobile. An array-backed binary heap plus an ID-to-position hash map is one suitable choice. Another custom structure is acceptable if it meets the same bounds. Standard arrays/maps are allowed; a packaged heap, sorted collection or priority queue is not allowed for this component. Do not implement your own crypto.
+
+ENTRY
+{id: ASCII string matching [A-Za-z0-9:_-]{1,80}, dueMs: integer 0..9007199254740991, priority: integer 0..9}
+Order ascending by (dueMs, priority, id), with ASCII lexical comparison for id. Lower priority number wins. A given id has one live entry. The application payload belongs in a separate store keyed by id; the heap stores only scheduling metadata.
+
+OPERATIONS
+upsert(entry): insert or fully replace its scheduling fields, including movement earlier OR later. Return null. O(log n).
+cancel(id): remove if present; return true if removed, false otherwise. O(log n).
+peek(): return the minimum entry, or null. O(1).
+popDue(nowMs, limit): remove and return up to limit entries with dueMs <= nowMs, in order. limit is an integer 0..1000; return [] for zero. O(k log n) for k returned entries, plus O(1) when none are returned.
+size(): count live entries. O(1).
+Reject an invalid input with {error:"INVALID_INPUT"} and leave state unchanged. nowMs has the same bounds as dueMs. Entries must not be mutable through references returned to callers. Memory must be O(n) in live entries; lazy deletion with unbounded stale nodes does not meet this requirement.
+
+ADAPTER
+Provide a JSON-lines executable exposed by make dsa. It reads one operation per line from stdin and emits exactly one JSON result per line to stdout, without logs. Diagnostics go to stderr. A process starts with an empty queue. Operation shapes are in fixtures/scheduler.json; size takes no arguments. Fixtures are public examples, not exhaustive tests.
+
+TEST DEPTH
+Show both directions of priority change, cancellation of root/middle/last, reinsertion, equal due times, inclusive due boundary, empty queue, invalid input, and repeated upsert of one id. Compare against a simple independent model for at least 10,000 seeded random operations. Assert the heap-order AND index-map invariants after mutations in tests.
+Benchmark 10,000 and 100,000 live entries plus 100,000 reschedules/cancels. Report time, peak memory, hardware, seed and actual operation counts. Include a churn case that repeatedly updates the same 10 ids: memory must not grow with update count. Do not claim Big-O from one timing; explain the operations and invariants that establish it.
+
+INTEGRATION AND DURABILITY
+The queue is an in-memory index, not the durable source of truth. Persist pending work and retry metadata before acknowledging it locally; reconstruct the queue after restart. Demonstrate this with at least one real retry in the application. For full stack, it may schedule a single failed scan range at a time; 100,000 jobs are an isolated algorithm benchmark, not a demand for 100,000 RPC calls. For mobile, scope jobs to a session/account and stop them on logout. A database scheduler replacing the required custom queue does not satisfy the DSA implementation requirement.
