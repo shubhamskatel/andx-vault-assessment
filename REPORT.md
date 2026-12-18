@@ -113,7 +113,7 @@ Top three remaining risks:
 | Case | Test | Observed |
 |---|---|---|
 | Every required contract case | `AndxVault.t.sol` (34) | 38/38 forge tests pass |
-| Stateful model with 3 owners, 128 runs × depth 64 | `invariant/` | 516 runs; 5532 deposits ok; valid withdrawals 3914/3914; 5612 invalid and 4007 replays rejected; 699 re-entries blocked (`invariant-counts.txt`) |
+| Stateful model with 3 owners, 128 runs × depth 64 | `invariant/` | 516 runs; 5532 deposits ok; valid withdrawals 3913/3913; 5612 invalid and 4007 replays rejected; 698 re-entries blocked (`invariant-counts.txt`; counts vary slightly per run) |
 | Contract mutations: missing nonce increment, exclusive deadline, no reentrancy guard | `scripts/mutation.sh` | All 3 killed; original restored and passing (`mutation.txt`) |
 | Heap: fixture, edge cases, 12k-op model checks | `scheduler.test.ts` (38), `make dsa` | Fixture matches (`dsa-fixture.txt`); the `pos` mutation is killed |
 | Duplicate/out-of-order logs, hash mismatch, mid-scan branch change, reorg depth 2–4, RPC 429/timeout, restart, crash before COMMIT | `indexer.test.ts` (10) | Pass |

@@ -35,7 +35,7 @@ Ran 34 tests for test/AndxVault.t.sol:AndxVaultTest
 [PASS] test_revertingRecipient_revertsEverything() (gas: 132199)
 [PASS] test_twoOwnersIsolated() (gas: 172193)
 [PASS] test_withdraw_anySubmitter_paysRecipient_incrementsNonce() (gas: 148971)
-Suite result: ok. 34 passed; 0 failed; 0 skipped; finished in 724.32ms (731.37ms CPU time)
+Suite result: ok. 34 passed; 0 failed; 0 skipped; finished in 727.65ms (733.54ms CPU time)
 
 Ran 4 tests for test/invariant/AndxVault.invariant.t.sol:AndxVaultInvariantTest
 [PASS] invariant_atMostOncePerNonce_noUnauthorisedSuccess() (runs: 128, calls: 8192, reverts: 0)
@@ -110,6 +110,6 @@ Ran 4 tests for test/invariant/AndxVault.invariant.t.sol:AndxVaultInvariantTest
 | VaultHandler | withdrawValid   | 1361  | 0       | 0        |
 ╰--------------+-----------------+-------+---------+----------╯
 
-Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 834.56ms (2.74s CPU time)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 833.23ms (2.75s CPU time)
 
-Ran 2 test suites in 834.91ms (1.56s CPU time): 38 tests passed, 0 failed, 0 skipped (38 total tests)
+Ran 2 test suites in 833.61ms (1.56s CPU time): 38 tests passed, 0 failed, 0 skipped (38 total tests)
