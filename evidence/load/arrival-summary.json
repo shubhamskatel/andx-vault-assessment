@@ -1,0 +1,134 @@
+{
+  "kind": "MEASURED",
+  "dataset": "SYNTHETIC (load/seed-synthetic.sql: 10,000 accounts, 100,000 events)",
+  "run": "arrival",
+  "profile": "arrival",
+  "target": "http://api-perf:8080",
+  "rate": 100,
+  "testRunDurationMs": 60002.945125,
+  "totals": {
+    "http_reqs": {
+      "rate": 100.01175754787587,
+      "count": 6001
+    },
+    "ok_requests": {
+      "count": 6001,
+      "rate": 100.01175754787587
+    },
+    "http_req_failed": {
+      "passes": 0,
+      "fails": 6001,
+      "rate": 0
+    },
+    "semantic_correctness": {
+      "passes": 6001,
+      "fails": 0,
+      "rate": 1
+    },
+    "status_429": null,
+    "status_5xx": null,
+    "status_timeout_or_network": null,
+    "status_other_non200": null,
+    "dropped_iterations": null,
+    "vus_max": {
+      "min": 200,
+      "max": 200,
+      "value": 200
+    },
+    "http_req_duration_all_incl_ramp": {
+      "med": 1.784459,
+      "p(90)": 2.986375,
+      "p(95)": 3.202333,
+      "p(99)": 3.876708,
+      "max": 18.574709,
+      "count": 6001,
+      "avg": 1.8265801278120306,
+      "min": 0.369084
+    }
+  },
+  "byPhaseAndEndpoint": {
+    "http_req_failed{phase:arrival,endpoint:account}": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 1200
+    },
+    "http_req_duration{expected_response:true}": {
+      "min": 0.369084,
+      "med": 1.784459,
+      "p(90)": 2.986375,
+      "p(95)": 3.202333,
+      "p(99)": 3.876708,
+      "max": 18.574709,
+      "count": 6001,
+      "avg": 1.8265801278120306
+    },
+    "ok_requests{phase:arrival}": {
+      "count": 6001,
+      "rate": 100.01175754787587
+    },
+    "semantic_correctness{phase:arrival,endpoint:account}": {
+      "passes": 1200,
+      "fails": 0,
+      "rate": 1
+    },
+    "http_req_duration{phase:arrival,endpoint:history}": {
+      "count": 4801,
+      "avg": 1.7928794803166004,
+      "min": 0.433916,
+      "med": 1.605333,
+      "p(90)": 2.987708,
+      "p(95)": 3.197042,
+      "p(99)": 3.843417,
+      "max": 15.262041
+    },
+    "http_req_duration{phase:arrival,endpoint:account}": {
+      "count": 1200,
+      "avg": 1.9614108016666667,
+      "min": 0.369084,
+      "med": 2.0850205,
+      "p(90)": 2.9710336,
+      "p(95)": 3.229256249999999,
+      "p(99)": 4.33171342,
+      "max": 18.574709
+    },
+    "http_req_duration{phase:arrival}": {
+      "min": 0.369084,
+      "med": 1.784459,
+      "p(90)": 2.986375,
+      "p(95)": 3.202333,
+      "p(99)": 3.876708,
+      "max": 18.574709,
+      "count": 6001,
+      "avg": 1.8265801278120306
+    },
+    "http_req_failed{phase:arrival,endpoint:history}": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 4801
+    },
+    "http_reqs{phase:arrival}": {
+      "count": 6001,
+      "rate": 100.01175754787587
+    },
+    "semantic_correctness{phase:arrival,endpoint:history}": {
+      "rate": 1,
+      "passes": 4801,
+      "fails": 0
+    }
+  },
+  "thresholds": {
+    "http_req_failed{phase:arrival,endpoint:account}: rate<0.01": "pass",
+    "ok_requests{phase:arrival}: count>0": "pass",
+    "semantic_correctness{phase:arrival,endpoint:account}: rate==1": "pass",
+    "http_req_duration{phase:arrival,endpoint:history}: p(95)<=300": "pass",
+    "http_req_duration{phase:arrival,endpoint:history}: p(99)<=1000": "pass",
+    "http_req_duration{phase:arrival,endpoint:account}: p(95)<=300": "pass",
+    "http_req_duration{phase:arrival,endpoint:account}: p(99)<=1000": "pass",
+    "http_req_duration{phase:arrival}: p(95)<=300": "pass",
+    "http_req_duration{phase:arrival}: p(99)<=1000": "pass",
+    "http_req_failed{phase:arrival,endpoint:history}: rate<0.01": "pass",
+    "semantic_correctness: rate==1": "pass",
+    "http_reqs{phase:arrival}: count>0": "pass",
+    "semantic_correctness{phase:arrival,endpoint:history}: rate==1": "pass"
+  }
+}

@@ -6,14 +6,13 @@ All keys and secrets here are local test-only dummies. References are `path:line
 
 | Spec section | Status | Where |
 |---|---|---|
-| 02 Contract (exact EIP-712, nonce, deadline, CEI, reentrancy guard, no admin) | Implemented | `contracts/src/AndxVault.sol` |
-| 03 Projection: transactional commit, replay-safe events, bounded batches, continuity checks, reorg depth 1–3, deep reorg → stale, single writer | Implemented | `backend/src/indexer/` |
-| 03 API: health, balance, history with a snapshot cursor, 409 `CURSOR_REORG`, 400/429/503 errors | Implemented | `backend/src/api/` |
-| 05 Custom indexed min-heap, integrated as the durable indexer retry queue; `make dsa` | Implemented | `backend/src/scheduler/`, `backend/src/indexer/RetryScheduler.ts` |
-| 06 Contract cases, stateful invariants with action counts, three mutations | Implemented | `contracts/test/`, `scripts/mutation.sh` |
-| 06 Off-chain failure cases, real anvil reorg and races | Implemented | `backend/test/` |
-| 04 Web flow | **Not yet implemented** (placeholder page only) | `web/` |
-| 07 Load tests (k6, synthetic 10k/100k seed) | **Not yet run**; no figures are claimed | `load/`, §7 |
+| 02 Contract | Implemented | `contracts/src/AndxVault.sol` |
+| 03 Projection, reorgs, single writer | Implemented | `backend/src/indexer/` |
+| 03 API and snapshot cursor | Implemented | `backend/src/api/` |
+| 05 Indexed heap as the durable retry queue; `make dsa` | Implemented | `backend/src/scheduler/` |
+| 06 Contract, invariant, mutation and off-chain failure tests | Implemented | `contracts/test/`, `backend/test/` |
+| 07 Synthetic seed, k6 runs, reconnect model | Implemented; the 10,000-VU stage is configured, not run | `load/`, `evidence/load/` |
+| 04 Web flow | **Not implemented** (placeholder page) | `web/` |
 
 ## 2. Architecture, state and invariants
 
@@ -51,22 +50,15 @@ Invariants:
 
 | Op | Time | Notes |
 |---|---|---|
-| upsert (new or existing id) | O(log n) | `pos` gives the existing node in O(1); update in place, then sift up or down |
-| cancel | O(log n) | O(1) lookup, then `removeAt`: swap with last, pop, sift (`:181`) |
-| peek / size | O(1) | |
-| popDue(now, k) | O(k log n) | |
-| Memory | O(n) | One array slot and one map entry per live id; removal pops the array, so churn does not grow it |
+| upsert | O(log n) | O(1) lookup through `pos`, then sift up or down |
+| cancel | O(log n) | O(1) lookup, then `removeAt` swaps with the last entry and sifts (`:181`) |
+| peek | O(1) | |
+| popDue(k) | O(k log n) | |
+| Memory | O(n) | Churn does not grow it |
 
-Measured in the Docker VM (M4, `evidence/dsa/bench.json`):
+MEASURED (`evidence/dsa/bench.json`): 100k inserts 43.6 ms; 100k reschedules 32.0 ms; 100k cancels 17.8 ms; 1M updates to 10 ids 117 ms with a heap-memory delta of 0.01 MB.
 
-| Benchmark | Time | Per op |
-|---|---|---|
-| 100k inserts | 43.6 ms | 436 ns |
-| 100k reschedules on 100k live | 32.0 ms | 320 ns |
-| 100k cancels | 17.8 ms | 178 ns |
-| 1M updates to 10 ids | 117 ms | heap-used delta 0.01 MB |
-
-The `RetryScheduler` persists a job before it enters the heap. It deletes covered jobs inside the indexer's commit transaction (`RetryScheduler.ts:118`), so "range indexed" and "retry not needed" become true together.
+`RetryScheduler` persists a job before it enters the heap, and deletes covered jobs inside the commit transaction (`RetryScheduler.ts:118`).
 
 ## 4. Fundamentals
 
@@ -112,15 +104,15 @@ A UNIQUE constraint enforces idempotency: `UNIQUE(chain_id, contract, block_hash
 
 Top three remaining risks:
 
-1. **A leaked or phished signature stays valid until its deadline.** Controls: EIP-712 binds every field plus the domain; malformed, high-s and zero-recovery signatures are rejected; a nonce is consumed once (`test_reject_*`; invariant `atMostOncePerNonce`, valid_ok 3914/3914). Residual risk: there is no `cancelNonce`, so the owner can revoke only by spending the nonce first, and a compromised browser can still ask for a malicious recipient. Next fix: a `useNonce()` revoke function and short UI deadlines.
-2. **A single RPC is trusted for canonical history.** Controls: parent-hash continuity, logs must equal header hashes, a tip recheck after fetching logs, a projection-mismatch halt, and stale flags for lag, outage and deep reorg (`indexer.test.ts:97,115,134,256`). Residual risk: a consistent but lying RPC is undetected; recovery from a deep reorg is manual.
-3. **API cost abuse.** Controls: limit 1..100, a seek-pagination index (`events_owner_history`), a pool of at most 10 connections, a 5 s `statement_timeout`, and a structured 429 (`api.test.ts:160`). Residual risk: the limiter is in-memory, per process and keyed by `req.ip`. Behind the nginx proxy every browser shares one bucket because `trustProxy` is not set. Acceptable on a local machine; must be fixed before any multi-user deployment.
+1. **A leaked or phished signature stays valid until its deadline.** Controls: EIP-712 binds every field and the domain; bad signatures are rejected; each nonce is consumed once (`test_reject_*`, invariant `atMostOncePerNonce`). Residual: there is no revoke function, and a compromised browser can request a malicious recipient. Fix: a nonce-revoke function and short deadlines.
+2. **One RPC is trusted for canonical history.** Controls: hash continuity, logs must match headers, a tip recheck, a mismatch halt, and stale flags (`indexer.test.ts:97,115,134,256`). Residual: a consistent but lying RPC goes undetected; deep-reorg recovery is manual.
+3. **API cost abuse.** Controls: limit 1..100, an index seek per page, a bounded pool, a 5 s `statement_timeout`, and a structured 429 (`api.test.ts:160`). Residual: the limiter is in-memory and keyed by `req.ip`, so behind nginx every browser shares one bucket (`trustProxy` is not set). Must be fixed before multi-user use.
 
 ## 6. Test matrix (`make test` runs all of it; exit 0, see `evidence/test/`)
 
 | Case | Test | Observed |
 |---|---|---|
-| Wrong signer, domain, chain or contract; changed recipient, amount or deadline; high-s; bad length; zero recovery; replay; deadline equal to block time and one second past; zero; overdraft; reverting and callback recipients; two owners; value above 2^53 | `contracts/test/AndxVault.t.sol` (34) | 38/38 forge tests pass, `forge-test.json` |
+| Every required contract case (signer, domain, field changes, signature malleability, replay, deadline boundary, zero, overdraft, hostile recipients, owner isolation, value above 2^53) | `AndxVault.t.sol` (34) | 38/38 forge tests pass (`forge-test.json`) |
 | Stateful model with 3 owners, 128 runs × depth 64 | `invariant/` | 516 runs; 5532 deposits ok; valid withdrawals 3914/3914; 5612 invalid and 4007 replays rejected; 699 re-entries blocked (`invariant-counts.txt`) |
 | Contract mutations: missing nonce increment, exclusive deadline, no reentrancy guard | `scripts/mutation.sh` | All 3 killed; original restored and passing (`mutation.txt`) |
 | Heap: fixture, edge cases, 12k-op model checks | `scheduler.test.ts` (38), `make dsa` | Fixture matches (`dsa-fixture.txt`); the `pos` mutation is killed |
@@ -129,23 +121,38 @@ Top three remaining risks:
 | 20 submitters send one signature | `:134` | 1 success, 19 reverts, 1 event, delta exactly 2 ETH |
 | 8 ETH of signatures against 3 ETH deposited | `:191` | Total paid out exactly 3 ETH; nonce 3 |
 | API bounds, cursor scope and tampering, stable pages, 429 | `api.test.ts` (8) | Pass |
+| Reconnect model: backoff vs fixed retries, duplicate loops | `reconnect.test.ts` (4) | Pass; 25× fewer requests with backoff |
 
 ## 7. Performance
 
-| Item | Status |
-|---|---|
-| DSA microbenchmarks | **Measured** (§3) |
-| k6 baseline of 100 VUs and arrival rate of 100/s against the synthetic dataset | **Not run yet**: no capacity figure is claimed |
-| Postgres plan for the history query | **Estimated**: a seek on `events_owner_history`, O(log N + limit) per page |
+The dataset is **SYNTHETIC** (10k accounts, 100k events, separate database, same API code). Details are in `evidence/load/README.md`; k6 ran on the same M4.
 
-**Scaling note.** Reads cost one index range scan per page, bounded by `limit+1` rows; balances are a primary-key lookup. Both are independent of the total event count except through index depth. Expected limits, in order:
+| Run | Status | Result |
+|---|---|---|
+| 100 VUs, 60 s steady (closed, 4–6 s think time) | MEASURED | 19.95 requests/s, p95 4.5 ms, p99 6.3 ms, 0 errors, 100% correct |
+| 1,000 VUs, 60 s steady | MEASURED | 199.8 requests/s, p95 2.8 ms, 0 errors |
+| 10,000 VUs | NOT RUN | k6 would need ~5 GiB; ESTIMATED ≈2,000 requests/s |
+| 100/s open model, 60 s | MEASURED | 6,001 requests, 0 dropped, p95 3.2 ms |
+| 2,000/s open model | MEASURED | 120,001 requests, 0 dropped, p95 0.9 ms |
+| 5,000/s probe | MEASURED | 413 dropped (0.14%), p99 14 ms; **the API process at 85–91% of one core** |
+| History query plan | MEASURED | Index scan on `events_owner_history`, 0.1 ms, no sort |
+| Reconnect burst, 1,000 clients | MODEL | Fixed retry: 176,731 requests (peak 10,000/s); backoff: 6,969 (peak 524/s) |
 
-1. The pool of 10 connections per API process. Each request holds a connection for one short read transaction.
-2. Node CPU for JSON and checksumming.
-3. Postgres connection count once several API processes run.
+**Bottleneck:** the single Node process's CPU, not Postgres (about 1 of 10 cores, 0.1 ms queries). **Improvement:** more API processes; not measured.
 
-Scale reads with stateless API replicas, a shared rate-limit store and PgBouncer; read replicas suit the balance route, but history cursor checks must see the snapshot they validate. Indexer throughput is bounded by RPC latency per batch of 20 blocks, not by the database; batches commit in one transaction each. A larger batch size or parallel prefetch of headers and logs, with a serial commit, raises throughput without a second writer. The heap is not a bottleneck (0.3–0.9 µs per operation at 100k entries).
+**Scaling note.**
+
+- **Load at 10,000 users.** With 4–6 s of think time, 10,000 users make about 2,000 requests/s (1,600 history, 400 balance). One API process handled that at p95 under 1 ms and saturates near 5,000/s. Three stateless replicas give headroom and survive losing one.
+- **Connection pools.** Each replica gets a small pool (20) behind PgBouncer in transaction mode. Requests hold a connection for one short read-only transaction, and `statement_timeout` limits how long a slow query can hold one.
+- **Caching.** Cache balances for one block, keyed by `indexedHash` so a reorg invalidates them; cache history pages by cursor, since each is pinned to a snapshot.
+- **Admission control and backpressure.** Use a shared limiter (Redis) keyed by the real client IP. Bound the queue and return a fast 503 with `Retry-After` when pool wait exceeds a budget. A 429 counts as a failure.
+- **Indexes.** History is one range seek on `events_owner_history`; balance is a primary-key lookup. Both cost O(log N + page).
+- **Retry amplification.** Clients retry with capped, jittered backoff from a single loop each (the model above). The server never retries on a client's behalf.
+- **Observability.** Per-endpoint p95/p99, pool wait, 429/503 rates, indexer lag, retry-queue depth, stale reasons.
+- **Writes are a separate limit.** Settlement capacity is set by the chain's gas limit per block, not by the API. The read path never touches the RPC. The indexer stays a single writer: API replicas scale freely while one indexer holds the advisory lock and standbys wait on it. Indexer throughput depends on RPC latency per 20-block batch. Prefetching ranges in parallel while committing them in order raises it without a second writer.
+- **Operational recovery.** A restart resumes from the committed checkpoint and the persisted retry jobs. A deep reorg sets stale, and recovery is manual: truncate the namespace and reindex from `deploymentBlock`.
+- **Several load generators.** Give each generator a disjoint `ID_OFFSET` range, with VU budgets summing to 10,000 so no identity is used twice. Merge the raw k6 JSON (or HDR histograms) and compute percentiles from that, never by averaging each generator's percentiles.
 
 ## 8. Most important remaining limitation
 
-The browser flow is not implemented yet, so wallet-side handling (wrong chain, account change, rejected signature, reverted receipt) is untested end to end. After that come the k6 measurements and a revoke-nonce function on the contract.
+The browser flow is not implemented, so wallet-side handling is untested end to end. Next: a nonce-revoke function, then a 10,000-VU run from a separate generator.

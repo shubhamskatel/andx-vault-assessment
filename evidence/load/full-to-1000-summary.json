@@ -1,0 +1,205 @@
+{
+  "kind": "MEASURED",
+  "dataset": "SYNTHETIC (load/seed-synthetic.sql: 10,000 accounts, 100,000 events)",
+  "run": "full-to-1000",
+  "profile": "full",
+  "target": "http://api-perf:8080",
+  "fullUpTo": 1000,
+  "rate": null,
+  "testRunDurationMs": 245625.726363,
+  "totals": {
+    "http_reqs": {
+      "rate": 95.93457635286846,
+      "count": 23564
+    },
+    "ok_requests": {
+      "count": 23564,
+      "rate": 95.93457635286846
+    },
+    "http_req_failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 23564
+    },
+    "semantic_correctness": {
+      "passes": 23564,
+      "fails": 0,
+      "rate": 1
+    },
+    "status_429": null,
+    "status_5xx": null,
+    "status_timeout_or_network": null,
+    "status_other_non200": null,
+    "dropped_iterations": null,
+    "vus_max": {
+      "value": 1000,
+      "min": 1000,
+      "max": 1000
+    },
+    "http_req_duration_all_incl_ramp": {
+      "p(90)": 2.9680626,
+      "p(95)": 3.494016999999999,
+      "p(99)": 4.585949289999999,
+      "max": 20.982666,
+      "count": 23564,
+      "avg": 1.479284955270759,
+      "min": 0.278875,
+      "med": 1.048625
+    }
+  },
+  "byPhaseAndEndpoint": {
+    "http_req_duration{phase:steady-100}": {
+      "max": 13.2625,
+      "count": 1200,
+      "avg": 2.6019902741666656,
+      "min": 0.46675,
+      "med": 2.842792,
+      "p(90)": 4.0260339,
+      "p(95)": 4.3972204999999995,
+      "p(99)": 5.94615458
+    },
+    "http_reqs{phase:steady-1000}": {
+      "count": 11985,
+      "rate": 48.793748836747945
+    },
+    "ok_requests{phase:steady-1000}": {
+      "count": 11985,
+      "rate": 48.793748836747945
+    },
+    "http_req_duration{phase:steady-100,endpoint:account}": {
+      "p(95)": 3.897366599999999,
+      "p(99)": 6.193739999999999,
+      "max": 13.2625,
+      "count": 233,
+      "avg": 2.42651574248927,
+      "min": 0.488917,
+      "med": 2.711208,
+      "p(90)": 3.73015
+    },
+    "http_req_duration{phase:steady-100,endpoint:history}": {
+      "max": 9.021,
+      "count": 967,
+      "avg": 2.644271107549121,
+      "min": 0.46675,
+      "med": 2.904333,
+      "p(90)": 4.1010086,
+      "p(95)": 4.438867,
+      "p(99)": 5.93472272
+    },
+    "semantic_correctness{phase:steady-100,endpoint:account}": {
+      "rate": 1,
+      "passes": 233,
+      "fails": 0
+    },
+    "http_reqs{phase:steady-100}": {
+      "count": 1200,
+      "rate": 4.8854817358446
+    },
+    "ok_requests{phase:steady-100}": {
+      "count": 1200,
+      "rate": 4.8854817358446
+    },
+    "http_req_duration{phase:steady-1000}": {
+      "min": 0.278875,
+      "med": 0.955917,
+      "p(90)": 2.4572996000000003,
+      "p(95)": 2.8073671999999994,
+      "p(99)": 3.61509944,
+      "max": 20.982666,
+      "count": 11985,
+      "avg": 1.2411610384647493
+    },
+    "semantic_correctness{phase:steady-1000,endpoint:history}": {
+      "rate": 1,
+      "passes": 9649,
+      "fails": 0
+    },
+    "http_req_failed{phase:steady-1000,endpoint:history}": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 9649
+    },
+    "semantic_correctness{phase:steady-100,endpoint:history}": {
+      "rate": 1,
+      "passes": 967,
+      "fails": 0
+    },
+    "semantic_correctness{phase:steady-1000,endpoint:account}": {
+      "rate": 1,
+      "passes": 2336,
+      "fails": 0
+    },
+    "http_req_duration{phase:steady-1000,endpoint:history}": {
+      "p(99)": 3.6721248399999995,
+      "max": 20.982666,
+      "count": 9649,
+      "avg": 1.2813011755622365,
+      "min": 0.343958,
+      "med": 0.974709,
+      "p(90)": 2.5342996,
+      "p(95)": 2.8569248
+    },
+    "http_req_failed{phase:steady-100,endpoint:account}": {
+      "fails": 233,
+      "rate": 0,
+      "passes": 0
+    },
+    "http_req_failed{phase:steady-1000,endpoint:account}": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 2336
+    },
+    "http_req_duration{expected_response:true}": {
+      "max": 20.982666,
+      "count": 23564,
+      "avg": 1.479284955270759,
+      "min": 0.278875,
+      "med": 1.048625,
+      "p(90)": 2.9680626,
+      "p(95)": 3.494016999999999,
+      "p(99)": 4.585949289999999
+    },
+    "http_req_failed{phase:steady-100,endpoint:history}": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 967
+    },
+    "http_req_duration{phase:steady-1000,endpoint:account}": {
+      "p(95)": 2.48770875,
+      "p(99)": 3.1141334499999993,
+      "max": 8.073792,
+      "count": 2336,
+      "avg": 1.0753595903253421,
+      "min": 0.278875,
+      "med": 0.8053545,
+      "p(90)": 2.194833
+    }
+  },
+  "thresholds": {
+    "http_req_duration{phase:steady-100}: p(95)<=300": "pass",
+    "http_req_duration{phase:steady-100}: p(99)<=1000": "pass",
+    "http_reqs{phase:steady-1000}: count>0": "pass",
+    "ok_requests{phase:steady-1000}: count>0": "pass",
+    "http_req_duration{phase:steady-100,endpoint:account}: p(95)<=300": "pass",
+    "http_req_duration{phase:steady-100,endpoint:account}: p(99)<=1000": "pass",
+    "http_req_duration{phase:steady-100,endpoint:history}: p(95)<=300": "pass",
+    "http_req_duration{phase:steady-100,endpoint:history}: p(99)<=1000": "pass",
+    "semantic_correctness{phase:steady-100,endpoint:account}: rate==1": "pass",
+    "http_reqs{phase:steady-100}: count>0": "pass",
+    "ok_requests{phase:steady-100}: count>0": "pass",
+    "http_req_duration{phase:steady-1000}: p(95)<=300": "pass",
+    "http_req_duration{phase:steady-1000}: p(99)<=1000": "pass",
+    "semantic_correctness: rate==1": "pass",
+    "semantic_correctness{phase:steady-1000,endpoint:history}: rate==1": "pass",
+    "http_req_failed{phase:steady-1000,endpoint:history}: rate<0.01": "pass",
+    "semantic_correctness{phase:steady-100,endpoint:history}: rate==1": "pass",
+    "semantic_correctness{phase:steady-1000,endpoint:account}: rate==1": "pass",
+    "http_req_duration{phase:steady-1000,endpoint:history}: p(95)<=300": "pass",
+    "http_req_duration{phase:steady-1000,endpoint:history}: p(99)<=1000": "pass",
+    "http_req_failed{phase:steady-100,endpoint:account}: rate<0.01": "pass",
+    "http_req_failed{phase:steady-1000,endpoint:account}: rate<0.01": "pass",
+    "http_req_failed{phase:steady-100,endpoint:history}: rate<0.01": "pass",
+    "http_req_duration{phase:steady-1000,endpoint:account}: p(95)<=300": "pass",
+    "http_req_duration{phase:steady-1000,endpoint:account}: p(99)<=1000": "pass"
+  }
+}

@@ -30,7 +30,8 @@ make test    # every automated suite, inside Docker; exit code is nonzero on fai
 | `make test` | Runs the full test sequence (see below) and writes results to `evidence/test/`. |
 | `make dsa` | JSON-lines scheduler adapter. Use `make -s dsa < docs/fixtures/…` with one op per stdin line; you get one result per stdout line. |
 | `make bench` | DSA benchmark; writes `evidence/dsa/bench.json`. |
-| `make load` | **Not implemented yet.** Exits 1 with a message; it never starts a default load. |
+| `make load PROFILE=…` | k6 against the **synthetic** perf API, seeded with 10k accounts and 100k events (separate database). The default profile `baseline` runs 100 VUs. Other profiles: `arrival` (100/s), `arrival-capacity` (2,000/s; `RATE=` to override), and `full`. `full` is the 10,000-VU ramp and is never the default; `FULL_UP_TO=1000` stops it after the 1,000-VU hold. Writes everything to `evidence/load/` and exits nonzero if a threshold fails. Takes 1.5–8 min. |
+| `make reconnect` | Reconnect-burst model: fixed retries vs backoff with jitter vs duplicate retry loops. Writes `evidence/load/reconnect-sim.json`. |
 | `make down` | Stops everything and **keeps** the chain state and both databases. |
 | `make reset` | **Destroys only this project's data:** the `andx_anvil-data`, `andx_pgdata` and `andx_pgperf` volumes and `deployments/deployments.json`. Then runs `make up`. Run `make seed` afterwards to redeploy. |
 | `make logs` / `make ps` | Follow service logs, or list the services. |
@@ -129,7 +130,7 @@ npm versions are exact, with `package-lock.json` files. The node and nginx base 
 These items are also listed in `submission.json`:
 
 - **Web flow (spec §04):** only a placeholder page that shows health and the deployment. There is no wallet connect, deposit, sign or submit flow yet.
-- **Load testing (spec §07):** no synthetic 10k/100k seed, no k6 runs, no capacity figures.
+- **Load testing (spec §07):** the 10,000-VU stage is configured but was not run. On this machine k6 itself would need about 5 GiB. Results up to 1,000 VUs and 5,000 requests/s are in `evidence/load/README.md`.
 - **Revoking a signed withdrawal** before its deadline is only possible by spending its nonce. There is no `cancelNonce` function.
 
 ## Layout

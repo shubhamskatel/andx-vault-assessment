@@ -1,0 +1,14 @@
+{
+  "run": "baseline",
+  "profile": "baseline",
+  "target": "http://api-perf:8080",
+  "command": "make load PROFILE=baseline RUN=baseline",
+  "commit": "8e5fc7452532d4583456e17ec2484bf71ec88a9d",
+  "uncommittedTrackedChanges": true,
+  "startedAt": "2026-12-18T16:47:16Z",
+  "dataset": "SYNTHETIC: 10,000 accounts (docs/load/accounts.json), 100,000 deposit events, 10,000 blocks; load/seed-synthetic.sql (deterministic, no RNG)",
+  "host": { "os": "Darwin 27.0.0 arm64", "cpu": "Apple M4", "memBytes": "17179869184" },
+  "docker": { "ncpu": "10", "memBytes": "8218034176", "server": "28.3.0", "containerLimits": "none set (services share the Docker VM)" },
+  "generator": "grafana/k6:0.55.0 in Docker on the same machine as the service (shares CPU)",
+  "service": "api-perf: 1 Node process, DB_POOL_MAX=20, statement_timeout 5s; postgres-perf 16.11 default config"
+}

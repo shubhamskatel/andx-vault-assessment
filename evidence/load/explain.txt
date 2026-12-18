@@ -1,0 +1,48 @@
+-- history first page (owner 0x...1388 = #5000), limit 50 -> LIMIT 51
+                                                                                                QUERY PLAN                                                                                                 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..24.42 rows=10 width=279) (actual time=0.064..0.099 rows=10 loops=1)
+   Buffers: shared hit=16
+   ->  Index Scan using events_owner_history on events  (cost=0.42..24.42 rows=10 width=279) (actual time=0.064..0.098 rows=10 loops=1)
+         Index Cond: ((chain_id = 31337) AND (contract = '0x5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e'::text) AND (owner = '0x0000000000000000000000000000000000001388'::text) AND (block_number <= 10000))
+         Buffers: shared hit=16
+ Planning:
+   Buffers: shared hit=246
+ Planning Time: 0.911 ms
+ Execution Time: 0.119 ms
+(9 rows)
+
+-- history next page (cursor boundary), limit 5 -> LIMIT 6
+                                                                                                                                     QUERY PLAN                                                                                                                                     
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..15.55 rows=5 width=279) (actual time=0.008..0.010 rows=5 loops=1)
+   Buffers: shared hit=8
+   ->  Index Scan using events_owner_history on events  (cost=0.42..15.56 rows=5 width=279) (actual time=0.008..0.009 rows=5 loops=1)
+         Index Cond: ((chain_id = 31337) AND (contract = '0x5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e'::text) AND (owner = '0x0000000000000000000000000000000000001388'::text) AND (block_number <= 10000) AND (ROW(block_number, tx_index, log_index) < ROW('5500'::bigint, 0, 0)))
+         Buffers: shared hit=8
+ Planning:
+   Buffers: shared hit=9
+ Planning Time: 0.067 ms
+ Execution Time: 0.030 ms
+(9 rows)
+
+-- account balance
+                                                                                QUERY PLAN                                                                                 
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using accounts_pkey on accounts  (cost=0.41..8.43 rows=1 width=8) (actual time=0.023..0.023 rows=1 loops=1)
+   Index Cond: ((chain_id = 31337) AND (contract = '0x5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e'::text) AND (address = '0x0000000000000000000000000000000000001388'::text))
+   Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=37
+ Planning Time: 0.106 ms
+ Execution Time: 0.027 ms
+(7 rows)
+
+-- table sizes
+ relname  | n_live_tup |  total  
+----------+------------+---------
+ accounts |      10000 | 2592 kB
+ blocks   |      10000 | 5168 kB
+ events   |     100000 | 86 MB
+(3 rows)
+

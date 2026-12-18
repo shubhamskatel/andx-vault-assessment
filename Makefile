@@ -5,7 +5,7 @@ COMPOSE ?= docker compose
 PROFILE ?= baseline
 TARGET  ?= http://api-perf:8080
 
-.PHONY: up seed test dsa bench load down reset logs ps
+.PHONY: up seed test dsa bench load down reset logs ps reconnect
 
 ## Build and start the stack, wait until every service is healthy. Idempotent, non-destructive.
 up:
@@ -32,7 +32,12 @@ bench:
 ## Bounded load run against the synthetic perf API. PROFILE=baseline|arrival|full|arrival-capacity.
 ## Never defaults to 10,000 VUs: PROFILE=full must be requested explicitly.
 load:
-	@echo "load testing is added in Phase 6 (PROFILE=$(PROFILE) TARGET=$(TARGET))"; exit 1
+	@PROFILE=$(PROFILE) TARGET=$(TARGET) RUN=$(RUN) RATE=$(RATE) PRE_VUS=$(PRE_VUS) MAX_VUS=$(MAX_VUS) FULL_UP_TO=$(FULL_UP_TO) bash scripts/load.sh
+
+## Reconnect-burst MODEL (1,000 and 100 clients; fixed retry vs backoff+jitter vs duplicate loops)
+## -> evidence/load/reconnect-sim.json
+reconnect:
+	$(COMPOSE) --profile tools run --rm --build -T tools node backend/dist/bin/reconnect-sim.js evidence/load/reconnect-sim.json
 
 ## Stop services, keep all data volumes (chain state, database, perf database).
 down:

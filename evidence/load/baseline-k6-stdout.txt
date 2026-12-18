@@ -1,0 +1,414 @@
+ k6 Pulling 
+ 4f4fb700ef54 Pulling fs layer 
+ cf04c63912e1 Pulling fs layer 
+ b5277e5c35d1 Pulling fs layer 
+ 9682df9678cc Pulling fs layer 
+ 4f4fb700ef54 Already exists 
+ 9682df9678cc Downloading [===>                                               ]  2.097MB/29.03MB
+ 9682df9678cc Downloading [=====>                                             ]  3.146MB/29.03MB
+ b5277e5c35d1 Download complete 
+ 9682df9678cc Downloading [=====>                                             ]  3.146MB/29.03MB
+ 9682df9678cc Downloading [=======>                                           ]  4.194MB/29.03MB
+ 9682df9678cc Downloading [=========>                                         ]  5.243MB/29.03MB
+ 9682df9678cc Downloading [=========>                                         ]  5.243MB/29.03MB
+ 9682df9678cc Downloading [=========>                                         ]  5.243MB/29.03MB
+ 9682df9678cc Downloading [=========>                                         ]  5.243MB/29.03MB
+ 9682df9678cc Downloading [=========>                                         ]  5.243MB/29.03MB
+ 9682df9678cc Downloading [==========>                                        ]  6.291MB/29.03MB
+ 9682df9678cc Downloading [==========>                                        ]  6.291MB/29.03MB
+ 9682df9678cc Downloading [==========>                                        ]  6.291MB/29.03MB
+ 9682df9678cc Downloading [============>                                      ]   7.34MB/29.03MB
+ 9682df9678cc Downloading [============>                                      ]   7.34MB/29.03MB
+ 9682df9678cc Downloading [============>                                      ]   7.34MB/29.03MB
+ cf04c63912e1 Downloading [============>                                      ]  1.049MB/4.088MB
+ 9682df9678cc Downloading [============>                                      ]   7.34MB/29.03MB
+ cf04c63912e1 Downloading [============>                                      ]  1.049MB/4.088MB
+ cf04c63912e1 Downloading [============>                                      ]  1.049MB/4.088MB
+ 9682df9678cc Downloading [==============>                                    ]  8.389MB/29.03MB
+ cf04c63912e1 Downloading [============>                                      ]  1.049MB/4.088MB
+ 9682df9678cc Downloading [==============>                                    ]  8.389MB/29.03MB
+ cf04c63912e1 Downloading [============>                                      ]  1.049MB/4.088MB
+ 9682df9678cc Downloading [==============>                                    ]  8.389MB/29.03MB
+ 9682df9678cc Downloading [==============>                                    ]  8.389MB/29.03MB
+ cf04c63912e1 Downloading [============>                                      ]  1.049MB/4.088MB
+ 9682df9678cc Downloading [==============>                                    ]  8.389MB/29.03MB
+ cf04c63912e1 Downloading [============>                                      ]  1.049MB/4.088MB
+ cf04c63912e1 Downloading [============>                                      ]  1.049MB/4.088MB
+ 9682df9678cc Downloading [==============>                                    ]  8.389MB/29.03MB
+ cf04c63912e1 Downloading [============>                                      ]  1.049MB/4.088MB
+ 9682df9678cc Downloading [==============>                                    ]  8.389MB/29.03MB
+ cf04c63912e1 Downloading [============>                                      ]  1.049MB/4.088MB
+ 9682df9678cc Downloading [================>                                  ]  9.437MB/29.03MB
+ cf04c63912e1 Downloading [=========================>                         ]  2.097MB/4.088MB
+ 9682df9678cc Downloading [================>                                  ]  9.437MB/29.03MB
+ cf04c63912e1 Downloading [=========================>                         ]  2.097MB/4.088MB
+ 9682df9678cc Downloading [================>                                  ]  9.437MB/29.03MB
+ cf04c63912e1 Downloading [=========================>                         ]  2.097MB/4.088MB
+ 9682df9678cc Downloading [================>                                  ]  9.437MB/29.03MB
+ 9682df9678cc Downloading [==================>                                ]  10.49MB/29.03MB
+ cf04c63912e1 Downloading [=========================>                         ]  2.097MB/4.088MB
+ 9682df9678cc Downloading [==================>                                ]  10.49MB/29.03MB
+ cf04c63912e1 Downloading [=========================>                         ]  2.097MB/4.088MB
+ 9682df9678cc Downloading [===================>                               ]  11.53MB/29.03MB
+ cf04c63912e1 Downloading [=========================>                         ]  2.097MB/4.088MB
+ cf04c63912e1 Downloading [=========================>                         ]  2.097MB/4.088MB
+ 9682df9678cc Downloading [===================>                               ]  11.53MB/29.03MB
+ cf04c63912e1 Downloading [=========================>                         ]  2.097MB/4.088MB
+ 9682df9678cc Downloading [===================>                               ]  11.53MB/29.03MB
+ 9682df9678cc Downloading [=====================>                             ]  12.58MB/29.03MB
+ cf04c63912e1 Downloading [=========================>                         ]  2.097MB/4.088MB
+ cf04c63912e1 Downloading [=========================>                         ]  2.097MB/4.088MB
+ 9682df9678cc Downloading [=====================>                             ]  12.58MB/29.03MB
+ cf04c63912e1 Downloading [=========================>                         ]  2.097MB/4.088MB
+ 9682df9678cc Downloading [=====================>                             ]  12.58MB/29.03MB
+ cf04c63912e1 Downloading [=========================>                         ]  2.097MB/4.088MB
+ 9682df9678cc Downloading [=======================>                           ]  13.63MB/29.03MB
+ cf04c63912e1 Downloading [======================================>            ]  3.146MB/4.088MB
+ 9682df9678cc Downloading [=======================>                           ]  13.63MB/29.03MB
+ 9682df9678cc Downloading [=======================>                           ]  13.63MB/29.03MB
+ cf04c63912e1 Downloading [======================================>            ]  3.146MB/4.088MB
+ cf04c63912e1 Downloading [======================================>            ]  3.146MB/4.088MB
+ 9682df9678cc Downloading [=========================>                         ]  14.68MB/29.03MB
+ cf04c63912e1 Downloading [======================================>            ]  3.146MB/4.088MB
+ 9682df9678cc Downloading [=========================>                         ]  14.68MB/29.03MB
+ cf04c63912e1 Downloading [======================================>            ]  3.146MB/4.088MB
+ 9682df9678cc Downloading [===========================>                       ]  15.73MB/29.03MB
+ cf04c63912e1 Downloading [======================================>            ]  3.146MB/4.088MB
+ 9682df9678cc Downloading [===========================>                       ]  15.73MB/29.03MB
+ cf04c63912e1 Downloading [======================================>            ]  3.146MB/4.088MB
+ 9682df9678cc Downloading [===========================>                       ]  15.73MB/29.03MB
+ cf04c63912e1 Downloading [======================================>            ]  3.146MB/4.088MB
+ 9682df9678cc Downloading [============================>                      ]  16.78MB/29.03MB
+ 9682df9678cc Downloading [============================>                      ]  16.78MB/29.03MB
+ cf04c63912e1 Downloading [======================================>            ]  3.146MB/4.088MB
+ 9682df9678cc Downloading [============================>                      ]  16.78MB/29.03MB
+ cf04c63912e1 Downloading [======================================>            ]  3.146MB/4.088MB
+ 9682df9678cc Downloading [==============================>                    ]  17.83MB/29.03MB
+ cf04c63912e1 Downloading [======================================>            ]  3.146MB/4.088MB
+ 9682df9678cc Downloading [==============================>                    ]  17.83MB/29.03MB
+ cf04c63912e1 Downloading [==================================================>]  4.088MB/4.088MB
+ cf04c63912e1 Download complete 
+ 9682df9678cc Downloading [==============================>                    ]  17.83MB/29.03MB
+ b5277e5c35d1 Pull complete 
+ cf04c63912e1 Pull complete 
+ 9682df9678cc Downloading [================================>                  ]  18.87MB/29.03MB
+ 9682df9678cc Downloading [================================>                  ]  18.87MB/29.03MB
+ 9682df9678cc Downloading [================================>                  ]  18.87MB/29.03MB
+ 9682df9678cc Downloading [==================================>                ]  19.92MB/29.03MB
+ 9682df9678cc Downloading [==================================>                ]  19.92MB/29.03MB
+ 9682df9678cc Downloading [==================================>                ]  19.92MB/29.03MB
+ 9682df9678cc Downloading [====================================>              ]  20.97MB/29.03MB
+ 9682df9678cc Downloading [====================================>              ]  20.97MB/29.03MB
+ 9682df9678cc Downloading [=====================================>             ]  22.02MB/29.03MB
+ 9682df9678cc Downloading [=======================================>           ]  23.07MB/29.03MB
+ 9682df9678cc Downloading [=======================================>           ]  23.07MB/29.03MB
+ 9682df9678cc Downloading [=======================================>           ]  23.07MB/29.03MB
+ 9682df9678cc Downloading [=========================================>         ]  24.12MB/29.03MB
+ 9682df9678cc Downloading [===========================================>       ]  25.17MB/29.03MB
+ 9682df9678cc Downloading [===========================================>       ]  25.17MB/29.03MB
+ 9682df9678cc Downloading [=============================================>     ]  26.21MB/29.03MB
+ 9682df9678cc Downloading [=============================================>     ]  26.21MB/29.03MB
+ 9682df9678cc Downloading [==============================================>    ]  27.26MB/29.03MB
+ 9682df9678cc Downloading [==============================================>    ]  27.26MB/29.03MB
+ 9682df9678cc Downloading [==============================================>    ]  27.26MB/29.03MB
+ 9682df9678cc Downloading [================================================>  ]  28.31MB/29.03MB
+ 9682df9678cc Download complete 
+ 9682df9678cc Extracting 1 s
+ 9682df9678cc Extracting 1 s
+ 4f4fb700ef54 Pull complete 
+ 9682df9678cc Pull complete 
+ k6 Pulled 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /load/read-workload.js
+        output: json (/evidence/load/baseline-raw.json)
+
+     scenarios: (100.00%) 1 scenario, 100 max VUs, 1m30s max duration (incl. graceful stop):
+              * reads: Up to 100 looping VUs for 1m20s over 3 stages (gracefulRampDown: 10s, gracefulStop: 10s)
+
+
+running (0m01.0s), 009/100 VUs, 0 complete and 0 interrupted iterations
+reads   [   1% ] 009/100 VUs  0m01.0s/1m20.0s
+
+running (0m02.0s), 019/100 VUs, 0 complete and 0 interrupted iterations
+reads   [   2% ] 019/100 VUs  0m02.0s/1m20.0s
+
+running (0m03.0s), 029/100 VUs, 0 complete and 0 interrupted iterations
+reads   [   4% ] 029/100 VUs  0m03.0s/1m20.0s
+
+running (0m04.0s), 039/100 VUs, 0 complete and 0 interrupted iterations
+reads   [   5% ] 039/100 VUs  0m04.0s/1m20.0s
+
+running (0m05.0s), 049/100 VUs, 1 complete and 0 interrupted iterations
+reads   [   6% ] 049/100 VUs  0m05.0s/1m20.0s
+
+running (0m06.0s), 059/100 VUs, 11 complete and 0 interrupted iterations
+reads   [   7% ] 059/100 VUs  0m06.0s/1m20.0s
+
+running (0m07.0s), 069/100 VUs, 21 complete and 0 interrupted iterations
+reads   [   9% ] 069/100 VUs  0m07.0s/1m20.0s
+
+running (0m08.0s), 079/100 VUs, 28 complete and 0 interrupted iterations
+reads   [  10% ] 079/100 VUs  0m08.0s/1m20.0s
+
+running (0m09.0s), 089/100 VUs, 38 complete and 0 interrupted iterations
+reads   [  11% ] 089/100 VUs  0m09.0s/1m20.0s
+
+running (0m10.0s), 099/100 VUs, 54 complete and 0 interrupted iterations
+reads   [  12% ] 099/100 VUs  0m10.0s/1m20.0s
+
+running (0m11.0s), 100/100 VUs, 67 complete and 0 interrupted iterations
+reads   [  14% ] 100/100 VUs  0m11.0s/1m20.0s
+
+running (0m12.0s), 100/100 VUs, 93 complete and 0 interrupted iterations
+reads   [  15% ] 100/100 VUs  0m12.0s/1m20.0s
+
+running (0m13.0s), 100/100 VUs, 108 complete and 0 interrupted iterations
+reads   [  16% ] 100/100 VUs  0m13.0s/1m20.0s
+
+running (0m14.0s), 100/100 VUs, 129 complete and 0 interrupted iterations
+reads   [  17% ] 100/100 VUs  0m14.0s/1m20.0s
+
+running (0m15.0s), 100/100 VUs, 150 complete and 0 interrupted iterations
+reads   [  19% ] 100/100 VUs  0m15.0s/1m20.0s
+
+running (0m16.0s), 100/100 VUs, 169 complete and 0 interrupted iterations
+reads   [  20% ] 100/100 VUs  0m16.0s/1m20.0s
+
+running (0m17.0s), 100/100 VUs, 189 complete and 0 interrupted iterations
+reads   [  21% ] 100/100 VUs  0m17.0s/1m20.0s
+
+running (0m18.0s), 100/100 VUs, 213 complete and 0 interrupted iterations
+reads   [  22% ] 100/100 VUs  0m18.0s/1m20.0s
+
+running (0m19.0s), 100/100 VUs, 229 complete and 0 interrupted iterations
+reads   [  24% ] 100/100 VUs  0m19.0s/1m20.0s
+
+running (0m20.0s), 100/100 VUs, 248 complete and 0 interrupted iterations
+reads   [  25% ] 100/100 VUs  0m20.0s/1m20.0s
+
+running (0m21.0s), 100/100 VUs, 269 complete and 0 interrupted iterations
+reads   [  26% ] 100/100 VUs  0m21.0s/1m20.0s
+
+running (0m22.0s), 100/100 VUs, 291 complete and 0 interrupted iterations
+reads   [  27% ] 100/100 VUs  0m22.0s/1m20.0s
+
+running (0m23.0s), 100/100 VUs, 310 complete and 0 interrupted iterations
+reads   [  29% ] 100/100 VUs  0m23.0s/1m20.0s
+
+running (0m24.0s), 100/100 VUs, 326 complete and 0 interrupted iterations
+reads   [  30% ] 100/100 VUs  0m24.0s/1m20.0s
+
+running (0m25.0s), 100/100 VUs, 345 complete and 0 interrupted iterations
+reads   [  31% ] 100/100 VUs  0m25.0s/1m20.0s
+
+running (0m26.0s), 100/100 VUs, 367 complete and 0 interrupted iterations
+reads   [  32% ] 100/100 VUs  0m26.0s/1m20.0s
+
+running (0m27.0s), 100/100 VUs, 388 complete and 0 interrupted iterations
+reads   [  34% ] 100/100 VUs  0m27.0s/1m20.0s
+
+running (0m28.0s), 100/100 VUs, 412 complete and 0 interrupted iterations
+reads   [  35% ] 100/100 VUs  0m28.0s/1m20.0s
+
+running (0m29.0s), 100/100 VUs, 426 complete and 0 interrupted iterations
+reads   [  36% ] 100/100 VUs  0m29.0s/1m20.0s
+
+running (0m30.0s), 100/100 VUs, 445 complete and 0 interrupted iterations
+reads   [  37% ] 100/100 VUs  0m30.0s/1m20.0s
+
+running (0m31.0s), 100/100 VUs, 470 complete and 0 interrupted iterations
+reads   [  39% ] 100/100 VUs  0m31.0s/1m20.0s
+
+running (0m32.0s), 100/100 VUs, 490 complete and 0 interrupted iterations
+reads   [  40% ] 100/100 VUs  0m32.0s/1m20.0s
+
+running (0m33.0s), 100/100 VUs, 510 complete and 0 interrupted iterations
+reads   [  41% ] 100/100 VUs  0m33.0s/1m20.0s
+
+running (0m34.0s), 100/100 VUs, 527 complete and 0 interrupted iterations
+reads   [  42% ] 100/100 VUs  0m34.0s/1m20.0s
+
+running (0m35.0s), 100/100 VUs, 549 complete and 0 interrupted iterations
+reads   [  44% ] 100/100 VUs  0m35.0s/1m20.0s
+
+running (0m36.0s), 100/100 VUs, 567 complete and 0 interrupted iterations
+reads   [  45% ] 100/100 VUs  0m36.0s/1m20.0s
+
+running (0m37.0s), 100/100 VUs, 590 complete and 0 interrupted iterations
+reads   [  46% ] 100/100 VUs  0m37.0s/1m20.0s
+
+running (0m38.0s), 100/100 VUs, 606 complete and 0 interrupted iterations
+reads   [  47% ] 100/100 VUs  0m38.0s/1m20.0s
+
+running (0m39.0s), 100/100 VUs, 627 complete and 0 interrupted iterations
+reads   [  49% ] 100/100 VUs  0m39.0s/1m20.0s
+
+running (0m40.0s), 100/100 VUs, 649 complete and 0 interrupted iterations
+reads   [  50% ] 100/100 VUs  0m40.0s/1m20.0s
+
+running (0m41.0s), 100/100 VUs, 668 complete and 0 interrupted iterations
+reads   [  51% ] 100/100 VUs  0m41.0s/1m20.0s
+
+running (0m42.0s), 100/100 VUs, 691 complete and 0 interrupted iterations
+reads   [  52% ] 100/100 VUs  0m42.0s/1m20.0s
+
+running (0m43.0s), 100/100 VUs, 708 complete and 0 interrupted iterations
+reads   [  54% ] 100/100 VUs  0m43.0s/1m20.0s
+
+running (0m44.0s), 100/100 VUs, 725 complete and 0 interrupted iterations
+reads   [  55% ] 100/100 VUs  0m44.0s/1m20.0s
+
+running (0m45.0s), 100/100 VUs, 750 complete and 0 interrupted iterations
+reads   [  56% ] 100/100 VUs  0m45.0s/1m20.0s
+
+running (0m46.0s), 100/100 VUs, 771 complete and 0 interrupted iterations
+reads   [  57% ] 100/100 VUs  0m46.0s/1m20.0s
+
+running (0m47.0s), 100/100 VUs, 788 complete and 0 interrupted iterations
+reads   [  59% ] 100/100 VUs  0m47.0s/1m20.0s
+
+running (0m48.0s), 100/100 VUs, 811 complete and 0 interrupted iterations
+reads   [  60% ] 100/100 VUs  0m48.0s/1m20.0s
+
+running (0m49.0s), 100/100 VUs, 827 complete and 0 interrupted iterations
+reads   [  61% ] 100/100 VUs  0m49.0s/1m20.0s
+
+running (0m50.0s), 100/100 VUs, 850 complete and 0 interrupted iterations
+reads   [  62% ] 100/100 VUs  0m50.0s/1m20.0s
+
+running (0m51.0s), 100/100 VUs, 870 complete and 0 interrupted iterations
+reads   [  64% ] 100/100 VUs  0m51.0s/1m20.0s
+
+running (0m52.0s), 100/100 VUs, 892 complete and 0 interrupted iterations
+reads   [  65% ] 100/100 VUs  0m52.0s/1m20.0s
+
+running (0m53.0s), 100/100 VUs, 909 complete and 0 interrupted iterations
+reads   [  66% ] 100/100 VUs  0m53.0s/1m20.0s
+
+running (0m54.0s), 100/100 VUs, 926 complete and 0 interrupted iterations
+reads   [  67% ] 100/100 VUs  0m54.0s/1m20.0s
+
+running (0m55.0s), 100/100 VUs, 950 complete and 0 interrupted iterations
+reads   [  69% ] 100/100 VUs  0m55.0s/1m20.0s
+
+running (0m56.0s), 100/100 VUs, 969 complete and 0 interrupted iterations
+reads   [  70% ] 100/100 VUs  0m56.0s/1m20.0s
+
+running (0m57.0s), 100/100 VUs, 988 complete and 0 interrupted iterations
+reads   [  71% ] 100/100 VUs  0m57.0s/1m20.0s
+
+running (0m58.0s), 100/100 VUs, 1009 complete and 0 interrupted iterations
+reads   [  72% ] 100/100 VUs  0m58.0s/1m20.0s
+
+running (0m59.0s), 100/100 VUs, 1026 complete and 0 interrupted iterations
+reads   [  74% ] 100/100 VUs  0m59.0s/1m20.0s
+
+running (1m00.0s), 100/100 VUs, 1046 complete and 0 interrupted iterations
+reads   [  75% ] 100/100 VUs  1m00.0s/1m20.0s
+
+running (1m01.0s), 100/100 VUs, 1071 complete and 0 interrupted iterations
+reads   [  76% ] 100/100 VUs  1m01.0s/1m20.0s
+
+running (1m02.0s), 100/100 VUs, 1088 complete and 0 interrupted iterations
+reads   [  77% ] 100/100 VUs  1m02.0s/1m20.0s
+
+running (1m03.0s), 100/100 VUs, 1105 complete and 0 interrupted iterations
+reads   [  79% ] 100/100 VUs  1m03.0s/1m20.0s
+
+running (1m04.0s), 100/100 VUs, 1129 complete and 0 interrupted iterations
+reads   [  80% ] 100/100 VUs  1m04.0s/1m20.0s
+
+running (1m05.0s), 100/100 VUs, 1149 complete and 0 interrupted iterations
+reads   [  81% ] 100/100 VUs  1m05.0s/1m20.0s
+
+running (1m06.0s), 100/100 VUs, 1164 complete and 0 interrupted iterations
+reads   [  82% ] 100/100 VUs  1m06.0s/1m20.0s
+
+running (1m07.0s), 100/100 VUs, 1187 complete and 0 interrupted iterations
+reads   [  84% ] 100/100 VUs  1m07.0s/1m20.0s
+
+running (1m08.0s), 100/100 VUs, 1207 complete and 0 interrupted iterations
+reads   [  85% ] 100/100 VUs  1m08.0s/1m20.0s
+
+running (1m09.0s), 100/100 VUs, 1230 complete and 0 interrupted iterations
+reads   [  86% ] 100/100 VUs  1m09.0s/1m20.0s
+
+running (1m10.0s), 100/100 VUs, 1250 complete and 0 interrupted iterations
+reads   [  87% ] 100/100 VUs  1m10.0s/1m20.0s
+
+running (1m11.0s), 099/100 VUs, 1267 complete and 0 interrupted iterations
+reads   [  89% ] 099/100 VUs  1m11.0s/1m20.0s
+
+running (1m12.0s), 096/100 VUs, 1287 complete and 0 interrupted iterations
+reads   [  90% ] 096/100 VUs  1m12.0s/1m20.0s
+
+running (1m13.0s), 093/100 VUs, 1309 complete and 0 interrupted iterations
+reads   [  91% ] 093/100 VUs  1m13.0s/1m20.0s
+
+running (1m14.0s), 083/100 VUs, 1332 complete and 0 interrupted iterations
+reads   [  92% ] 083/100 VUs  1m14.0s/1m20.0s
+
+running (1m15.0s), 077/100 VUs, 1350 complete and 0 interrupted iterations
+reads   [  94% ] 077/100 VUs  1m15.0s/1m20.0s
+
+running (1m16.0s), 068/100 VUs, 1366 complete and 0 interrupted iterations
+reads   [  95% ] 068/100 VUs  1m16.0s/1m20.0s
+
+running (1m17.0s), 058/100 VUs, 1382 complete and 0 interrupted iterations
+reads   [  96% ] 058/100 VUs  1m17.0s/1m20.0s
+
+running (1m18.0s), 052/100 VUs, 1397 complete and 0 interrupted iterations
+reads   [  97% ] 052/100 VUs  1m18.0s/1m20.0s
+
+running (1m19.0s), 036/100 VUs, 1415 complete and 0 interrupted iterations
+reads   [  99% ] 036/100 VUs  1m19.0s/1m20.0s
+
+running (1m20.0s), 026/100 VUs, 1426 complete and 0 interrupted iterations
+reads   [ 100% ] 026/100 VUs  1m20.0s/1m20.0s
+
+running (1m21.0s), 018/100 VUs, 1434 complete and 0 interrupted iterations
+reads ↓ [ 100% ] 025/100 VUs  1m20s
+
+running (1m22.0s), 012/100 VUs, 1440 complete and 0 interrupted iterations
+reads ↓ [ 100% ] 025/100 VUs  1m20s
+
+running (1m23.0s), 004/100 VUs, 1448 complete and 0 interrupted iterations
+reads ↓ [ 100% ] 025/100 VUs  1m20s
+
+running (1m24.0s), 002/100 VUs, 1450 complete and 0 interrupted iterations
+reads ↓ [ 100% ] 025/100 VUs  1m20s
+run=baseline profile=baseline target=http://api-perf:8080
+http_req_failed{phase:steady-100,endpoint:account}: rate=0
+http_reqs{phase:steady-100}: count=1197 rate=14.16/s
+http_req_duration{phase:steady-100,endpoint:history}: n=991 p50=3.1ms p95=4.5ms p99=6.2ms max=16.1ms
+http_req_duration{phase:steady-100}: n=1197 p50=3.0ms p95=4.5ms p99=6.3ms max=16.1ms
+semantic_correctness{phase:steady-100,endpoint:account}: rate=1
+semantic_correctness{phase:steady-100,endpoint:history}: rate=1
+http_req_failed{phase:steady-100,endpoint:history}: rate=0
+http_req_duration{expected_response:true}: n=1452 p50=3.0ms p95=4.6ms p99=7.0ms max=16.1ms
+ok_requests{phase:steady-100}: count=1197 rate=14.16/s
+http_req_duration{phase:steady-100,endpoint:account}: n=206 p50=2.9ms p95=4.1ms p99=7.5ms max=12.3ms
+attempted=1452 ok=1452 failed_rate=0 429=0 5xx=0 timeouts=0 dropped_iterations=0 vus_max=100
+threshold pass: http_req_failed{phase:steady-100,endpoint:account}: rate<0.01
+threshold pass: http_reqs{phase:steady-100}: count>0
+threshold pass: http_req_duration{phase:steady-100,endpoint:history}: p(95)<=300
+threshold pass: http_req_duration{phase:steady-100,endpoint:history}: p(99)<=1000
+threshold pass: http_req_duration{phase:steady-100}: p(95)<=300
+threshold pass: http_req_duration{phase:steady-100}: p(99)<=1000
+threshold pass: semantic_correctness{phase:steady-100,endpoint:account}: rate==1
+threshold pass: semantic_correctness{phase:steady-100,endpoint:history}: rate==1
+threshold pass: http_req_failed{phase:steady-100,endpoint:history}: rate<0.01
+threshold pass: semantic_correctness: rate==1
+threshold pass: ok_requests{phase:steady-100}: count>0
+threshold pass: http_req_duration{phase:steady-100,endpoint:account}: p(95)<=300
+threshold pass: http_req_duration{phase:steady-100,endpoint:account}: p(99)<=1000
+
+running (1m24.6s), 000/100 VUs, 1452 complete and 0 interrupted iterations
+reads ✓ [ 100% ] 000/100 VUs  1m20s

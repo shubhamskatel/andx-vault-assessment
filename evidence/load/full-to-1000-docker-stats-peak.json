@@ -1,0 +1,56 @@
+{
+  "andx-api-perf-1": {
+    "samples": 55,
+    "cpuMaxPerc": 18.08,
+    "memMax": "178.2MiB",
+    "cpuAvgPerc": 10.5
+  },
+  "andx-postgres-perf-1": {
+    "samples": 55,
+    "cpuMaxPerc": 11.25,
+    "memMax": "144.9MiB",
+    "cpuAvgPerc": 6
+  },
+  "andx-web-1": {
+    "samples": 55,
+    "cpuMaxPerc": 1.07,
+    "memMax": "9.707MiB",
+    "cpuAvgPerc": 0.2
+  },
+  "andx-indexer-1": {
+    "samples": 55,
+    "cpuMaxPerc": 0.65,
+    "memMax": "67.77MiB",
+    "cpuAvgPerc": 0.3
+  },
+  "andx-api-1": {
+    "samples": 55,
+    "cpuMaxPerc": 6.85,
+    "memMax": "52.12MiB",
+    "cpuAvgPerc": 2.4
+  },
+  "andx-postgres-test-1": {
+    "samples": 55,
+    "cpuMaxPerc": 1.77,
+    "memMax": "98.5MiB",
+    "cpuAvgPerc": 0.6
+  },
+  "andx-postgres-1": {
+    "samples": 55,
+    "cpuMaxPerc": 2.48,
+    "memMax": "41.64MiB",
+    "cpuAvgPerc": 0.7
+  },
+  "andx-anvil-1": {
+    "samples": 55,
+    "cpuMaxPerc": 3.79,
+    "memMax": "9.188MiB",
+    "cpuAvgPerc": 1.6
+  },
+  "andx-k6-run-c512386bafa9": {
+    "samples": 55,
+    "cpuMaxPerc": 32.61,
+    "memMax": "511.7MiB",
+    "cpuAvgPerc": 8
+  }
+}

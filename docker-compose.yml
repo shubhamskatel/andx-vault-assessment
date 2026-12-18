@@ -137,6 +137,14 @@ services:
       DATASET_KIND: synthetic
       API_PORT: "8080"
       DB_POOL_MAX: "20"
+      # No deployments.json: the namespace comes from the synthetic indexer_state row only.
+      DEPLOYMENTS_PATH: /nonexistent/deployments.json
+      # All load comes from one generator IP, so the per-IP limiter (600/min on the normal API)
+      # would turn the run into 429s. Raised here and documented; the 429 path is covered by
+      # backend/test/api.test.ts (structured 429 that counts as a failure).
+      RATE_LIMIT_MAX: ${PERF_RATE_LIMIT_MAX:-10000000}
+    # Override the shared deployments mount: the perf API must never see the real vault.
+    volumes: []
     ports: ["127.0.0.1:${API_PERF_HOST_PORT:-18081}:8080"]
     depends_on:
       migrate-perf: { condition: service_completed_successfully }
@@ -177,6 +185,7 @@ services:
     image: grafana/k6:0.55.0
     volumes:
       - ./load:/load:ro
+      - ./docs/load/accounts.json:/fixture/accounts.json:ro
       - ./evidence:/evidence
 
 volumes:

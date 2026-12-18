@@ -1,0 +1,12 @@
+BEGIN
+DO
+SELECT 1
+DO
+psql:<stdin>:69: NOTICE:  synthetic dataset already present (100000 events, 10000 accounts); nothing to do
+COMMIT
+ANALYZE
+  dataset  | events | owners | accounts_ok | indexed_block 
+-----------+--------+--------+-------------+---------------
+ synthetic | 100000 |  10000 |       10000 |         10000
+(1 row)
+

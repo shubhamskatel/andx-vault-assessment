@@ -1,0 +1,46 @@
+run=full-to-1000 profile=full target=http://api-perf:8080
+http_req_duration{phase:steady-100}: n=1200 p50=2.8ms p95=4.4ms p99=5.9ms max=13.3ms
+http_reqs{phase:steady-1000}: count=11985 rate=48.79/s
+ok_requests{phase:steady-1000}: count=11985 rate=48.79/s
+http_req_duration{phase:steady-100,endpoint:account}: n=233 p50=2.7ms p95=3.9ms p99=6.2ms max=13.3ms
+http_req_duration{phase:steady-100,endpoint:history}: n=967 p50=2.9ms p95=4.4ms p99=5.9ms max=9.0ms
+semantic_correctness{phase:steady-100,endpoint:account}: rate=1
+http_reqs{phase:steady-100}: count=1200 rate=4.89/s
+ok_requests{phase:steady-100}: count=1200 rate=4.89/s
+http_req_duration{phase:steady-1000}: n=11985 p50=1.0ms p95=2.8ms p99=3.6ms max=21.0ms
+semantic_correctness{phase:steady-1000,endpoint:history}: rate=1
+http_req_failed{phase:steady-1000,endpoint:history}: rate=0
+semantic_correctness{phase:steady-100,endpoint:history}: rate=1
+semantic_correctness{phase:steady-1000,endpoint:account}: rate=1
+http_req_duration{phase:steady-1000,endpoint:history}: n=9649 p50=1.0ms p95=2.9ms p99=3.7ms max=21.0ms
+http_req_failed{phase:steady-100,endpoint:account}: rate=0
+http_req_failed{phase:steady-1000,endpoint:account}: rate=0
+http_req_duration{expected_response:true}: n=23564 p50=1.0ms p95=3.5ms p99=4.6ms max=21.0ms
+http_req_failed{phase:steady-100,endpoint:history}: rate=0
+http_req_duration{phase:steady-1000,endpoint:account}: n=2336 p50=0.8ms p95=2.5ms p99=3.1ms max=8.1ms
+attempted=23564 ok=23564 failed_rate=0 429=0 5xx=0 timeouts=0 dropped_iterations=0 vus_max=1000
+threshold pass: http_req_duration{phase:steady-100}: p(95)<=300
+threshold pass: http_req_duration{phase:steady-100}: p(99)<=1000
+threshold pass: http_reqs{phase:steady-1000}: count>0
+threshold pass: ok_requests{phase:steady-1000}: count>0
+threshold pass: http_req_duration{phase:steady-100,endpoint:account}: p(95)<=300
+threshold pass: http_req_duration{phase:steady-100,endpoint:account}: p(99)<=1000
+threshold pass: http_req_duration{phase:steady-100,endpoint:history}: p(95)<=300
+threshold pass: http_req_duration{phase:steady-100,endpoint:history}: p(99)<=1000
+threshold pass: semantic_correctness{phase:steady-100,endpoint:account}: rate==1
+threshold pass: http_reqs{phase:steady-100}: count>0
+threshold pass: ok_requests{phase:steady-100}: count>0
+threshold pass: http_req_duration{phase:steady-1000}: p(95)<=300
+threshold pass: http_req_duration{phase:steady-1000}: p(99)<=1000
+threshold pass: semantic_correctness: rate==1
+threshold pass: semantic_correctness{phase:steady-1000,endpoint:history}: rate==1
+threshold pass: http_req_failed{phase:steady-1000,endpoint:history}: rate<0.01
+threshold pass: semantic_correctness{phase:steady-100,endpoint:history}: rate==1
+threshold pass: semantic_correctness{phase:steady-1000,endpoint:account}: rate==1
+threshold pass: http_req_duration{phase:steady-1000,endpoint:history}: p(95)<=300
+threshold pass: http_req_duration{phase:steady-1000,endpoint:history}: p(99)<=1000
+threshold pass: http_req_failed{phase:steady-100,endpoint:account}: rate<0.01
+threshold pass: http_req_failed{phase:steady-1000,endpoint:account}: rate<0.01
+threshold pass: http_req_failed{phase:steady-100,endpoint:history}: rate<0.01
+threshold pass: http_req_duration{phase:steady-1000,endpoint:account}: p(95)<=300
+threshold pass: http_req_duration{phase:steady-1000,endpoint:account}: p(99)<=1000

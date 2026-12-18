@@ -1,0 +1,25 @@
+run=arrival-capacity profile=arrival-capacity target=http://api-perf:8080
+http_req_failed{phase:arrival,endpoint:history}: rate=0
+ok_requests{phase:arrival}: count=120001 rate=2000.00/s
+semantic_correctness{phase:arrival,endpoint:history}: rate=1
+http_req_failed{phase:arrival,endpoint:account}: rate=0
+http_req_duration{phase:arrival,endpoint:history}: n=96017 p50=0.4ms p95=0.9ms p99=3.5ms max=56.3ms
+http_req_duration{phase:arrival}: n=120001 p50=0.4ms p95=0.9ms p99=3.3ms max=56.3ms
+http_req_duration{expected_response:true}: n=120001 p50=0.4ms p95=0.9ms p99=3.3ms max=56.3ms
+semantic_correctness{phase:arrival,endpoint:account}: rate=1
+http_req_duration{phase:arrival,endpoint:account}: n=23984 p50=0.4ms p95=0.7ms p99=2.2ms max=17.3ms
+http_reqs{phase:arrival}: count=120001 rate=2000.00/s
+attempted=120001 ok=120001 failed_rate=0 429=0 5xx=0 timeouts=0 dropped_iterations=0 vus_max=200
+threshold pass: semantic_correctness: rate==1
+threshold pass: http_req_failed{phase:arrival,endpoint:history}: rate<0.01
+threshold pass: ok_requests{phase:arrival}: count>0
+threshold pass: semantic_correctness{phase:arrival,endpoint:history}: rate==1
+threshold pass: http_req_failed{phase:arrival,endpoint:account}: rate<0.01
+threshold pass: http_req_duration{phase:arrival,endpoint:history}: p(99)<=1000
+threshold pass: http_req_duration{phase:arrival,endpoint:history}: p(95)<=300
+threshold pass: http_req_duration{phase:arrival}: p(99)<=1000
+threshold pass: http_req_duration{phase:arrival}: p(95)<=300
+threshold pass: semantic_correctness{phase:arrival,endpoint:account}: rate==1
+threshold pass: http_req_duration{phase:arrival,endpoint:account}: p(95)<=300
+threshold pass: http_req_duration{phase:arrival,endpoint:account}: p(99)<=1000
+threshold pass: http_reqs{phase:arrival}: count>0
