@@ -24,7 +24,7 @@
   ],
   "partial": [
     "07 Load: 10,000-VU stage configured and runnable (PROFILE=full) but NOT RUN on this machine (k6 would need ~5 GiB); estimate in evidence/load/README.md",
-    "04 Web: MetaMask path tested with a fake EIP-1193 wallet, not by an automated real-MetaMask run"
+    "04 Web: MetaMask path is covered by automated tests with a fake EIP-1193 wallet; a real MetaMask deposit was done manually on 2026-12-19 (block 16, indexed), but no automated real-MetaMask test exists"
   ],
   "omitted": [
     "Signature revocation (cancelNonce) before deadline"
